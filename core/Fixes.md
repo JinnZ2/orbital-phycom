@@ -231,3 +231,53 @@ def apply_deltaV_3d(self, state, dv_vector, satellite='A'):
 
 
 
+
+---
+
+## Seed hardening OPH-1 to OPH-5 (2026-12-16)
+
+Origin: the JinnZ2 dispatch bus logged five fixes as owed here (SPEC-4 seed hardening, `dispatch/work/lossylink/SPEC-4_seed-hardening.md`), and Indus checked them against this code at `5f1b254` (`dispatch/returns/WO-LOSSYLINK1/Indus-rev2.md`, C5 and break m). New code is in `core/seed_integrity.py`; tests in `tests/test_seed_integrity.py`.
+
+```
+ID     what was owed                                   what is here now
+OPH-1  platform-stable expansion identity              expander_id(): SHA-256 over every setting sender and receiver must share
+                                                       (integrator, rtol, atol, max step, sample step, harmonics, J2, extra force,
+                                                       constants, steps, dV scale, symbol period). expansion_digest(): SHA-256 over
+                                                       phase rates rounded to 1e-3 rad/s, with a fragility flag when any value sits
+                                                       within 1e-3 of a quantum of a rounding boundary; expansions_agree() for
+                                                       value-by-value comparison. Integrator settings are now class constants.
+OPH-2  recovery margin, thin margin -> UNVERIFIED      EnhancedRecoverer.recover() keeps every refined fit, finds the best rival in a
+                                                       different basin of net delta-V (see 7 below), reports
+                                                       delta_chi2 = n * (cost_rival - cost_best) / cost_best and a status:
+                                                       VERIFIED only at delta_chi2 >= 9 and inside the domain. Cross-channel
+                                                       consistency of best and rival is reported as the tie-breaker.
+OPH-3  cryptographic hash / MAC, not only a CRC        seal_seed() / open_seed(): HMAC-SHA256 tag (64 bits by default) over version,
+                                                       bits, expander id, sequence number and packed seed; replay and expander
+                                                       mismatch are rejected. Cost: 112 header bits + 64 tag bits on a 120-bit seed.
+OPH-4  domain check on any received or recovered seed  SEED_DOMAIN: values in [0, 1], each satellite block sums to at most 1 (the
+                                                       implicit sixth value is not negative). Search samples it (Sobol on the
+                                                       simplex), refinement projects onto it, open_seed() and recover() check it.
+                                                       Replaces three intervals: [0.02, 0.6] search and [0.01, 0.99] clip in
+                                                       enhanced_recovery.py, [0.05, 0.5] search in seed_recovery.py.
+OPH-5  re-seed interval from measured drift            estimate_reseed_interval(): envelope of |model - observed|, first crossing
+                                                       of tolerance / safety factor inside the window ('exceeded'), else a power-law
+                                                       fit extrapolated past it ('extrapolated', with the factor), else
+                                                       'not_measurable'. ThreeSatelliteExpander takes extra_acceleration so a
+                                                       missing force can be put in the truth run.
+```
+
+7. **Only 9 of the 15 seed values reach the orbit** (2026-12-16, found while doing OPH-2). `expand_seed()` sums the six directional magnitudes into one impulse per satellite, so the physics sees three numbers per satellite: prograde minus retrograde, outward minus inward, north minus south (south = 1 minus the block sum). Moving prograde and retrograde up by t and north down by t (or outward and inward up by t and north down by t) changes the seed and leaves the expansion bit-identical; test `test_alias_seeds_expand_identically` shows two seeds 0.077 RMSE apart with the same phase rates. So seed-space RMSE has a floor that no recovery method can go under, and the README's "120-bit message into 15-value seed" carries at most 9 recoverable values (72 bits at 8 bits each). Recovery quality is now also reported as `net_rmse` in `evaluate_recovery()`. Not changed here: the encoding, the README claim. Both are design decisions for the owner.
+
+8. **Recovery at the default operating point carries no measurable information** (2026-12-16 benchmark, 6 trials, true seeds drawn from the domain, steps=3, dV scale 0.001 m/s, symbol period 300 s, 128 candidates, 3 refinements, noise from `PhaseRateNoiseModel`):
+
+```
+                          net_rmse mean   recovered seeds outside domain   status
+before (5f1b254)          0.836           6 of 6                           (none reported)
+after (this change)       0.293           0 of 6                           UNVERIFIED 6 of 6, delta_chi2 0.008 to 0.35
+random in-domain guess    0.315
+neutral seed [0.166]*15   0.233
+```
+
+The best fits before and after reach the same residual cost to three decimals, so the cost surface is flat at this SNR. The old code's answers were worse than a guess because they left the domain; the new code stays inside it and reports UNVERIFIED, which is the right reading, but it is no better than a guess either. This matches item 6's pointer: stronger delta-V, longer observation, or a codebook over the 9 identifiable values. Not tested: other operating points.
+
+9. **The exponential atmosphere has almost no air at 500 km** (2026-12-16, noted, not changed). `drag_force.get_air_density()` uses sea-level density 1.225 kg/m^3 and an 8.5 km scale height, which gives about 3e-26 kg/m^3 at 500 km; published reference atmospheres give roughly 1e-13 to 1e-12 kg/m^3 there. Drag computed from it at orbital altitude is effectively zero. The OPH-5 tests therefore use a constant along-track test force (`constant_along_track`), not this atmosphere.
