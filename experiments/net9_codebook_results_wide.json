@@ -1,0 +1,182 @@
+[
+ {
+  "op": {
+   "name": "default_wide",
+   "dv": 0.001,
+   "steps": 3,
+   "period": 300.0,
+   "n_interior": 1024
+  },
+  "pool": 1240,
+  "n_samples": 93,
+  "sigma": 0.5146124312708547,
+  "seconds": 64.3,
+  "rows": [
+   {
+    "M": 64,
+    "log2M": 6.0,
+    "dmin_over_sigma": 3.7354705125495555,
+    "symbol_error_rate": 0.05,
+    "errors": 20,
+    "trials": 400,
+    "bits_lower_bound": 5.414739046709048
+   },
+   {
+    "M": 128,
+    "log2M": 7.0,
+    "dmin_over_sigma": 2.3424547715398165,
+    "symbol_error_rate": 0.23,
+    "errors": 92,
+    "trials": 400,
+    "bits_lower_bound": 4.614591218495864
+   },
+   {
+    "M": 256,
+    "log2M": 8.0,
+    "dmin_over_sigma": 1.437023141981247,
+    "symbol_error_rate": 0.495,
+    "errors": 198,
+    "trials": 400,
+    "bits_lower_bound": 3.042867184709204
+   },
+   {
+    "M": 512,
+    "log2M": 9.0,
+    "dmin_over_sigma": 0.908853235806454,
+    "symbol_error_rate": 0.76,
+    "errors": 304,
+    "trials": 400,
+    "bits_lower_bound": 1.3671033151028853
+   },
+   {
+    "M": 1024,
+    "log2M": 10.0,
+    "dmin_over_sigma": 0.6192790928360112,
+    "symbol_error_rate": 0.875,
+    "errors": 350,
+    "trials": 400,
+    "bits_lower_bound": 0.7076689307732416
+   }
+  ]
+ },
+ {
+  "op": {
+   "name": "2x_dv_wide",
+   "dv": 0.002,
+   "steps": 3,
+   "period": 300.0,
+   "n_interior": 1024
+  },
+  "pool": 1240,
+  "n_samples": 93,
+  "sigma": 0.5146124312708547,
+  "seconds": 67.8,
+  "rows": [
+   {
+    "M": 64,
+    "log2M": 6.0,
+    "dmin_over_sigma": 7.480806262494681,
+    "symbol_error_rate": 0.0,
+    "errors": 0,
+    "trials": 400,
+    "bits_lower_bound": 6.0
+   },
+   {
+    "M": 128,
+    "log2M": 7.0,
+    "dmin_over_sigma": 4.678608384151247,
+    "symbol_error_rate": 0.0075,
+    "errors": 3,
+    "trials": 400,
+    "bits_lower_bound": 6.883863626994279
+   },
+   {
+    "M": 256,
+    "log2M": 8.0,
+    "dmin_over_sigma": 2.8378933192246065,
+    "symbol_error_rate": 0.12,
+    "errors": 48,
+    "trials": 400,
+    "bits_lower_bound": 6.511316722289573
+   },
+   {
+    "M": 512,
+    "log2M": 9.0,
+    "dmin_over_sigma": 1.8258031997555446,
+    "symbol_error_rate": 0.375,
+    "errors": 150,
+    "trials": 400,
+    "bits_lower_bound": 4.671623691723427
+   },
+   {
+    "M": 1024,
+    "log2M": 10.0,
+    "dmin_over_sigma": 0.9249403826896088,
+    "symbol_error_rate": 0.6675,
+    "errors": 267,
+    "trials": 400,
+    "bits_lower_bound": 2.4084806425758565
+   }
+  ]
+ },
+ {
+  "op": {
+   "name": "2x_dv_6_steps_wide",
+   "dv": 0.002,
+   "steps": 6,
+   "period": 300.0,
+   "n_interior": 1024
+  },
+  "pool": 1240,
+  "n_samples": 186,
+  "sigma": 0.5146124312708547,
+  "seconds": 116.2,
+  "rows": [
+   {
+    "M": 64,
+    "log2M": 6.0,
+    "dmin_over_sigma": 22.623744198370282,
+    "symbol_error_rate": 0.0,
+    "errors": 0,
+    "trials": 400,
+    "bits_lower_bound": 6.0
+   },
+   {
+    "M": 128,
+    "log2M": 7.0,
+    "dmin_over_sigma": 14.376388771271118,
+    "symbol_error_rate": 0.0,
+    "errors": 0,
+    "trials": 400,
+    "bits_lower_bound": 7.0
+   },
+   {
+    "M": 256,
+    "log2M": 8.0,
+    "dmin_over_sigma": 9.082038229076645,
+    "symbol_error_rate": 0.0,
+    "errors": 0,
+    "trials": 400,
+    "bits_lower_bound": 8.0
+   },
+   {
+    "M": 512,
+    "log2M": 9.0,
+    "dmin_over_sigma": 5.581445664217259,
+    "symbol_error_rate": 0.0025,
+    "errors": 1,
+    "trials": 400,
+    "bits_lower_bound": 8.95229518540472
+   },
+   {
+    "M": 1024,
+    "log2M": 10.0,
+    "dmin_over_sigma": 2.801273806724485,
+    "symbol_error_rate": 0.0725,
+    "errors": 29,
+    "trials": 400,
+    "bits_lower_bound": 8.899917538031284
+   }
+  ]
+ }
+]

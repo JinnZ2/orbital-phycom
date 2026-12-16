@@ -281,3 +281,14 @@ neutral seed [0.166]*15   0.233
 The best fits before and after reach the same residual cost to three decimals, so the cost surface is flat at this SNR. The old code's answers were worse than a guess because they left the domain; the new code stays inside it and reports UNVERIFIED, which is the right reading, but it is no better than a guess either. This matches item 6's pointer: stronger delta-V, longer observation, or a codebook over the 9 identifiable values. Not tested: other operating points.
 
 9. **The exponential atmosphere has almost no air at 500 km** (2026-12-16, noted, not changed). `drag_force.get_air_density()` uses sea-level density 1.225 kg/m^3 and an 8.5 km scale height, which gives about 3e-26 kg/m^3 at 500 km; published reference atmospheres give roughly 1e-13 to 1e-12 kg/m^3 there. Drag computed from it at orbital altitude is effectively zero. The OPH-5 tests therefore use a constant along-track test force (`constant_along_track`), not this atmosphere.
+
+10. **A codebook over the 9 identifiable values decodes; correction to item 8** (2026-12-16, later the same day). Branch experiment `experiments/net9_codebook.py`, results in `experiments/net9_codebook_RESULTS.md`. The seed is reduced to the 9 net values, messages are a codebook of well-separated expanded waveforms (greedy pick from 216 octahedron vertices plus 1024 interior points), decoding is nearest waveform under `PhaseRateNoiseModel` noise, 400 trials per row, bits as a Fano lower bound.
+
+```
+operating point                 observation   best row                 bits per seed
+1 mm/s scale, 3 steps (default) 900 s         64 patterns, Pe 5.0%     5.4
+2 mm/s scale, 3 steps           900 s         128 patterns, Pe 0.75%   6.9
+2 mm/s scale, 6 steps           1800 s        512 patterns, Pe 0.25%   9.0 (pool-limited, still rising)
+```
+
+Item 8 holds for continuous 15-value recovery, but its reading "no measurable information at the default operating point" was too strong: the channel carries about 5 bits per seed when the message set is a codebook. Continuous fits reach lower residual cost than the true seed, so they fit the noise; the loss is per-value precision. Not tested: a whitened decoder, other codebook designs, sender/receiver model mismatch, real tracking noise.
