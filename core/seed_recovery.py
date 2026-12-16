@@ -14,6 +14,7 @@ import numpy as np
 from scipy.optimize import minimize
 from .seed_expander import ThreeSatelliteExpander
 from .noise_model import PhaseRateNoiseModel
+from .seed_integrity import project_to_domain, sample_domain
 
 
 class SeedRecoverer:
@@ -109,8 +110,8 @@ class SeedRecoverer:
         Returns:
             Scalar cost (sum of squared residuals)
         """
-        # Clip seed to valid range
-        seed_clipped = np.clip(seed_candidate, 0.01, 0.99)
+        # Project onto the seed domain (OPH-4)
+        seed_clipped = project_to_domain(seed_candidate)
 
         try:
             _, predicted = self.forward_model(seed_clipped)
@@ -147,7 +148,7 @@ class SeedRecoverer:
         Returns:
             Average correlation across channels (0 to 1)
         """
-        seed_clipped = np.clip(seed_candidate, 0.01, 0.99)
+        seed_clipped = project_to_domain(seed_candidate)
 
         try:
             _, predicted = self.forward_model(seed_clipped)
@@ -195,8 +196,9 @@ class SeedRecoverer:
         scores = []
         candidates = []
 
-        for _ in range(n_candidates):
-            seed = rng.uniform(0.05, 0.5, 15)
+        # Candidates come from the seed domain (OPH-4); before, uniform
+        # [0.05, 0.5] per value, most with a block sum above 1.
+        for seed in sample_domain(n_candidates, rng=rng):
             score = self.correlation_score(seed, observed_phase_rates)
             scores.append(score)
             candidates.append(seed)
@@ -236,7 +238,7 @@ class SeedRecoverer:
             options={'maxiter': maxiter, 'xatol': 1e-6, 'fatol': 1e-8}
         )
 
-        recovered = np.clip(result.x, 0.01, 0.99)
+        recovered = project_to_domain(result.x)
         return recovered, result.fun, result
 
     def recover(self, observed_phase_rates, n_candidates=200,
