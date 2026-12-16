@@ -11,7 +11,7 @@ This is an idea under exploration, not a working system. The code runs and its t
 
 What the code shows today (details in [core/Fixes.md](core/Fixes.md), items 7 to 9):
 
-- **A maneuver can be detected; the seed cannot yet be decoded.** The matched filter reaches about 12.5 dB SNR at the default settings, but seed recovery at those settings does no better than a random guess (net RMSE 0.293 against 0.315 for a guess, 6 of 6 trials marked UNVERIFIED).
+- ~~**A maneuver can be detected; the seed cannot yet be decoded.**~~ *Corrected later on 2026-12-16 by the codebook test:* **a seed can be decoded as a codebook pattern, not as 15 fine values.** The matched filter reaches about 12.5 dB SNR at the default settings. Continuous seed recovery at those settings does no better than a random guess (net RMSE 0.293 against 0.315 for a guess, 6 of 6 trials marked UNVERIFIED). A codebook of well-separated patterns over the 9 identifiable values decodes about 5.4 bits per seed at the same settings, 6.9 at 2 mm/s and 9.0 at 2 mm/s over 6 steps ([experiments/net9_codebook_RESULTS.md](experiments/net9_codebook_RESULTS.md)).
 - **Only 9 of the 15 seed values reach the orbit.** The six thrust directions per satellite are summed into one impulse, so each satellite carries three numbers, not five. Different seeds can produce identical orbits.
 - **Integrity and identity exist now.** Seeds have one checked domain, an HMAC-SHA256 tag and sequence number, an expander identity hash, a recovery margin with a VERIFIED/UNVERIFIED status, and a re-seed time from measured drift (`core/seed_integrity.py`, PR 16).
 
@@ -23,17 +23,23 @@ Open areas to explore and research. Each line says what is open, what is known, 
 P1  ENCODING OVER WHAT THE ORBIT CARRIES
     open:   how many bits one seed can really carry
     known:  9 identifiable values per seed (net along-track, radial, cross-track per satellite)
-    try:    a codebook over the 9 net values; measure bits recovered at a stated SNR
+    measured (codebook over the 9, Fano lower bound): 5.4 bits per seed at default settings,
+            6.9 at 2 mm/s, 9.0 at 2 mm/s over 6 steps (experiments/net9_codebook_RESULTS.md)
+    try next: a decoder whitened for the coloured noise; codebook designs beyond greedy picking
 
 P2  AN OPERATING POINT WHERE DECODING WORKS
     open:   which delta-V, symbol count and observation window let recovery beat a guess
-    known:  default (1 mm/s scale, 3 symbols, 300 s) does not; detection does
+    known:  default (1 mm/s scale, 3 symbols, 300 s) does not for continuous recovery; detection
+            does; a codebook does (P1)
     try:    sweep with simulations/06_oph_recovery_benchmark.py; report net RMSE against the
             random-guess baseline and the VERIFIED rate, per point
 
 P3  DETECT VERSUS DECODE
     open:   why 12.5 dB of detection SNR leaves the seed unrecoverable
     known:  the best and rival fits reach the same residual cost to three decimals
+    answered in part: continuous fits reach lower cost than the true seed (they fit the noise);
+            well-separated patterns stay decodable, so the loss is per-value precision, not the
+            channel
     try:    information per symbol from the Fisher matrix of the 9 net values
 
 P4  SAME SEED, SAME ORBIT, EVERYWHERE
@@ -74,10 +80,12 @@ P9  ERROR CORRECTION FROM HARMONICS
 
 ```
 claim on this page                                   status            evidence (2026-12-16)
-120-bit message into a 15-value seed                 CONTRADICTED      9 identifiable values; at 8 bits each, at most 72
+120-bit message into a 15-value seed                 CONTRADICTED      9 identifiable values; at 8 bits each, at most 72;
+                                                                       measured 5.4 to 9.0 bits per seed by codebook
 40-bit seed (elsewhere on this page)                 INCONSISTENT      the page gives both 120 and 40 bits
-observations -> recovered seed ("reversible")        CONTRADICTED      at default settings recovery = guess (Fixes.md 8);
-                                                     at default        other operating points untested (P2)
+observations -> recovered seed ("reversible")        PARTLY            continuous recovery = guess at default settings
+                                                     (corrected        (Fixes.md 8); a codebook pattern is recovered with
+                                                     2026-12-16)       5% error at 64 patterns (Fixes.md 10)
 144 bits/day, 6,944x compression                     UNTESTED          no source for the baseline; packet with MAC is 296 bits
 physics (gravity, SRP, drag) as decompressor         PARTLY            gravity + J2 modeled; SRP unused; drag ~0 at orbit
 min detectable dV 0.5 mm/s                           NOT REPRODUCED    code's own estimate: 1.18 mm/s for Pd > 0.9 at
@@ -221,7 +229,7 @@ Open issues for:
 	•	Protocol optimizations
 Status
 	•	~~✅ Theory validated~~ not supported as of 2026-12-16 (claim table)
-	•	~~✅ Simulations complete~~ simulations run; decoding does not work at default settings (Pathfinder P2)
+	•	~~✅ Simulations complete~~ simulations run; continuous decoding does not work at default settings; codebook decoding does, about 5 bits per seed (Pathfinder P1, P2)
 	•	✅ Protocol designed: seed packet with domain check, MAC and sequence number exists (core/seed_integrity.py)
 	•	🚧 Hardware specs in progress
 	•	🚧 Real-world testing pending

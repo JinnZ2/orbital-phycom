@@ -145,7 +145,7 @@ All names follow PEP 8:
 5. **Seed recovery convergence**: Coarse search with 100-500 candidates provides approximate recovery; higher fidelity requires more candidates or longer observation windows
 6. **Signal clarification vs raw recovery** (2026-03-22): Benchmarked baseline subtraction, Savitzky-Golay denoising, and spectral filtering against raw phase-rate recovery. At current SNR (~0.22/sample, 93 samples), baseline subtraction is comparable on RMSE (0.221 vs 0.212) but reduces worst-case max error (0.415 vs 0.543). Denoising methods (SavGol, spectral) consistently hurt. **Follow-up needed**: the real path to better recovery is likely stronger ΔV, longer observation windows, or a discrete seed codebook — not post-hoc signal processing. Investigate codebook-based recovery as a next step.
 7. **Only 9 of 15 seed values are recoverable** (2026-12-16): directional magnitudes are summed into one impulse per satellite; see core/Fixes.md item 7 and `seed_integrity.net_components()`
-8. **No measurable information at the default operating point** (2026-12-16 benchmark): recovery net RMSE 0.293 vs 0.315 for a random in-domain guess; status UNVERIFIED in 6 of 6; see core/Fixes.md item 8
+8. **No measurable information at the default operating point** (2026-12-16 benchmark): recovery net RMSE 0.293 vs 0.315 for a random in-domain guess; status UNVERIFIED in 6 of 6; see core/Fixes.md item 8. Corrected the same day (item 10): this holds for continuous recovery; a codebook over the 9 identifiable values decodes about 5.4 bits per seed at default settings
 9. **Exponential atmosphere ~3e-26 kg/m^3 at 500 km** (noted, not changed): drag is effectively zero at orbit; see core/Fixes.md item 9
 
 ## Testing
