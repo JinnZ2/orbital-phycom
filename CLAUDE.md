@@ -157,6 +157,6 @@ No formal test framework. Validation is done via:
 
 ## License
 
-MIT
+CC0 1.0 Universal
 
-License: MIT (current). Possible move to CC0 under review by owner, pending downstream users. Do not change without owner decision. (PR #8, MIT -> CC0, is held open as a draft and unmerged.)
+License: CC0 1.0 Universal since 2026-12-16 (owner decision; this supersedes the held draft PR #8). Copies obtained earlier keep MIT; see LICENSE_HISTORY.md.

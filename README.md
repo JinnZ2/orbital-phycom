@@ -211,8 +211,8 @@ If you use this work, please cite:
 And reference the foundational geometric intelligence framework:
 [github.com/JinnZ2/geometric-intelligence-core]
 License
-MIT - Use freely, modify freely, share freely.
-License: MIT (current). Possible move to CC0 under review by owner, pending downstream users. Do not change without owner decision.
+CC0 1.0 Universal - Use freely, modify freely, share freely.
+License: CC0 1.0 Universal since 2026-12-16 (owner decision; this supersedes the held draft PR #8). Copies obtained earlier keep MIT; see LICENSE_HISTORY.md.
 Contributing
 Open issues for:
 	•	Extended constellation sizes (5+)
