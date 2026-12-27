@@ -10,7 +10,8 @@
     "include_j2": true,
     "steps": 2,
     "delta_v_scale": 0.001,
-    "symbol_period": 300.0
+    "symbol_period": 300.0,
+    "orbit_layout": "inside"
   },
   "pairs": {
     "neutral": {

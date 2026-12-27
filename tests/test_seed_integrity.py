@@ -100,8 +100,13 @@ class TestIdentity:
         assert a == b and len(a) == 16
 
     def test_expander_id_golden(self):
-        """Pinned value: CI runs this on several Python versions."""
-        assert si.expander_id(ThreeSatelliteExpander(), **KW) == GOLDEN_EXPANDER_ID
+        """Pinned value: CI runs this on several Python versions.
+
+        Pinned on the inside orbits, where it was first recorded; the outside
+        pin is in test_orbit_layout.py.
+        """
+        e = ThreeSatelliteExpander(orbit_layout="inside")
+        assert si.expander_id(e, **KW) == GOLDEN_EXPANDER_ID
 
     @pytest.mark.parametrize("change", [
         lambda e: setattr(e, "RTOL", 1e-10),
@@ -133,7 +138,7 @@ class TestIdentity:
 
     def test_digest_golden(self):
         """Pinned value: a mismatch on another Python/NumPy/SciPy is data."""
-        _, p, _ = ThreeSatelliteExpander().expand_seed(KNOWN, **KW)
+        _, p, _ = ThreeSatelliteExpander(orbit_layout="inside").expand_seed(KNOWN, **KW)
         d = si.expansion_digest(p)
         assert not d["fragile"], d["boundary_margin"]
         assert d["digest"] == GOLDEN_DIGEST
@@ -233,7 +238,9 @@ class TestDrift:
         assert out["status"] == "not_measurable" and out["interval_s"] is None
 
     def test_exceeded_inside_window(self):
-        t, model, truth = self._series(1e-6)
+        # 1e-5 since 2026-12-26 (was 1e-6): on the outside orbits the same force
+        # opens a smaller gap in 900 s, and this case needs one that crosses.
+        t, model, truth = self._series(1e-5)
         out = si.estimate_reseed_interval(t, model, truth, tolerance=0.1)
         assert out["status"] == "exceeded"
         assert 0 < out["interval_s"] <= out["window_s"]

@@ -33,6 +33,7 @@ from scipy.stats import qmc
 from .physics_constants import (
     MU_EARTH, J2_EARTH, R_EARTH, R_EARTH_EQUATORIAL, LAMBDA_RF
 )
+from .orbit_layout import INSIDE
 
 
 # ---------------------------------------------------------------------------
@@ -188,9 +189,15 @@ def expander_config(expander, steps, deltaV_scale, symbol_period):
 
     Returns:
         Dict of plain values, stable under JSON with sorted keys.
+
+    The orbit layout is listed only when it is not 'inside'. Every identity
+    made before core/orbit_layout.py existed was made on the inside orbits
+    without naming them, so leaving the key out there keeps those identities
+    valid and still gives the outside orbits a different one.
     """
     extra = getattr(expander, "extra_acceleration", None)
-    return {
+    layout = getattr(expander, "orbit_layout", INSIDE)
+    config = {
         "expander": getattr(expander, "EXPANDER_NAME", type(expander).__name__),
         "expander_version": getattr(expander, "EXPANDER_VERSION", 0),
         "integrator": getattr(expander, "INTEGRATOR", "unknown"),
@@ -212,6 +219,9 @@ def expander_config(expander, steps, deltaV_scale, symbol_period):
         "deltaV_scale": repr(float(deltaV_scale)),
         "symbol_period_s": repr(float(symbol_period)),
     }
+    if layout != INSIDE:
+        config["orbit_layout"] = layout
+    return config
 
 
 def expander_id(expander, steps, deltaV_scale, symbol_period, length=16):

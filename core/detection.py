@@ -24,16 +24,20 @@ class DetectionAnalyzer:
     as functions of ΔV magnitude and SNR.
     """
 
-    def __init__(self, harmonics=(2, 3, 5), include_j2=True):
+    def __init__(self, harmonics=(2, 3, 5), include_j2=True,
+                 orbit_layout=None):
         """
         Initialize detection analyzer.
 
         Args:
             harmonics: Constellation harmonics
             include_j2: Use J2 in propagation
+            orbit_layout: 'outside' (default) or 'inside'; see
+                core/orbit_layout.py
         """
         self.expander = ThreeSatelliteExpander(
-            harmonics=harmonics, include_j2=include_j2
+            harmonics=harmonics, include_j2=include_j2,
+            orbit_layout=orbit_layout
         )
         self.noise_model = PhaseRateNoiseModel()
 

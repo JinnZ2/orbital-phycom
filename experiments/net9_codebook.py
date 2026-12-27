@@ -25,6 +25,11 @@ Method
 
 Run from the repo root:
     python experiments/net9_codebook.py [trials_per_M]
+
+Note 2026-12-26: the 2026-12-16 results (net9_codebook_results.json and
+_wide.json) were measured on the legacy inside orbits. To reproduce them:
+    PHYCOM_ORBIT_LAYOUT=inside python experiments/net9_codebook.py
+A run on the outside orbits writes to its own *_outside.json file.
 """
 
 import json
@@ -36,6 +41,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 
+from core.orbit_layout import INSIDE, resolve_orbit_layout
 from core.seed_expander import ThreeSatelliteExpander
 from core.noise_model import PhaseRateNoiseModel
 from core.seed_integrity import sample_domain, net_components, check_seed_domain
@@ -97,6 +103,13 @@ def fano_bits(M, pe):
     return float(max(0.0, np.log2(M) - h - pe * np.log2(max(M - 1, 1))))
 
 
+def results_path(stem):
+    """Results file for the layout in force; inside keeps the first name."""
+    layout = resolve_orbit_layout()
+    suffix = '' if layout == INSIDE else '_' + layout
+    return os.path.join(os.path.dirname(__file__), stem + suffix + '.json')
+
+
 def run(op, Ms, trials, seed=2026):
     rng = np.random.default_rng(seed)
     exp = ThreeSatelliteExpander(include_j2=True)
@@ -130,7 +143,7 @@ def run(op, Ms, trials, seed=2026):
                          symbol_error_rate=pe, errors=errors, trials=trials,
                          bits_lower_bound=fano_bits(M, pe)))
         print(json.dumps(dict(op=op['name'], **rows[-1])), flush=True)
-    return dict(op=op, pool=len(pool), n_samples=n_samples, sigma=sigma,
+    return dict(op=op, orbit_layout=exp.orbit_layout, pool=len(pool), n_samples=n_samples, sigma=sigma,
                 seconds=round(time.time() - t0, 1), rows=rows)
 
 
@@ -144,7 +157,7 @@ if __name__ == '__main__':
     trials = int(sys.argv[1]) if len(sys.argv) > 1 else 400
     Ms = [2, 4, 8, 16, 32, 64, 128]
     out = [run(op, Ms, trials) for op in OPS]
-    path = os.path.join(os.path.dirname(__file__), 'net9_codebook_results.json')
+    path = results_path('net9_codebook_results')
     with open(path, 'w') as f:
         json.dump(out, f, indent=1)
     print('wrote', path)
@@ -161,7 +174,7 @@ OPS_WIDE = [
 def wide(trials=400):
     Ms = [64, 128, 256, 512, 1024]
     out = [run(op, Ms, trials) for op in OPS_WIDE]
-    path = os.path.join(os.path.dirname(__file__), 'net9_codebook_results_wide.json')
+    path = results_path('net9_codebook_results_wide')
     with open(path, 'w') as f:
         json.dump(out, f, indent=1)
     print('wrote', path)

@@ -35,6 +35,10 @@ from core.seed_recovery import SeedRecoverer
 DATA_DIR = Path(__file__).parent
 RNG_SEED = 42  # Deterministic generation
 
+# The committed files were made on the legacy inside orbits. Pinned here so a
+# rerun reproduces them; see docs/ORBIT_LAYOUT.md before changing it.
+ORBIT_LAYOUT = "inside"
+
 
 # -----------------------------------------------------------------------------
 # Canonical seeds: hand-picked reference vectors with known characteristics
@@ -129,7 +133,8 @@ def generate_reference_seeds():
 def generate_seed_output_pairs():
     """Run forward model on each canonical seed and record outputs."""
     print("[2/4] Generating seed_output_pairs.json...")
-    expander = ThreeSatelliteExpander(harmonics=(2, 3, 5), include_j2=True)
+    expander = ThreeSatelliteExpander(harmonics=(2, 3, 5), include_j2=True,
+                                      orbit_layout=ORBIT_LAYOUT)
 
     pairs = {}
     for name, seed_info in CANONICAL_SEEDS.items():
@@ -180,6 +185,7 @@ def generate_seed_output_pairs():
             "steps": 2,
             "delta_v_scale": 0.001,
             "symbol_period": 300.0,
+            "orbit_layout": ORBIT_LAYOUT,
         },
         "pairs": pairs,
     }
@@ -193,9 +199,10 @@ def generate_seed_output_pairs():
 def generate_exercise_solutions():
     """Compute reference answers for the training exercises."""
     print("[3/4] Generating exercise_solutions.json...")
-    expander = ThreeSatelliteExpander(harmonics=(2, 3, 5), include_j2=True)
+    expander = ThreeSatelliteExpander(harmonics=(2, 3, 5), include_j2=True,
+                                      orbit_layout=ORBIT_LAYOUT)
     noise_model = PhaseRateNoiseModel()
-    analyzer = DetectionAnalyzer(include_j2=True)
+    analyzer = DetectionAnalyzer(include_j2=True, orbit_layout=ORBIT_LAYOUT)
 
     solutions = {}
 
@@ -261,7 +268,8 @@ def generate_exercise_solutions():
     }
 
     # ex05: End-to-end pipeline
-    recoverer = SeedRecoverer(steps=2, delta_v_scale=0.001, symbol_period=100.0)
+    recoverer = SeedRecoverer(steps=2, delta_v_scale=0.001, symbol_period=100.0,
+                              orbit_layout=ORBIT_LAYOUT)
     _, truth = recoverer.forward_model(test_seed)
     self_corr = float(recoverer.correlation_score(test_seed, truth))
 
@@ -276,6 +284,7 @@ def generate_exercise_solutions():
     data = {
         "schema_version": "1.0",
         "description": "Reference solutions for training exercises in ../exercises.json",
+        "orbit_layout": ORBIT_LAYOUT,
         "solutions": solutions,
     }
     output_path = DATA_DIR / "exercise_solutions.json"

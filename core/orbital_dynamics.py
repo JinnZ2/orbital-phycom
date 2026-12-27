@@ -11,6 +11,7 @@ from .physics_constants import (
     MU_EARTH, R_EARTH, ALTITUDE_REF, LAMBDA_RF,
     J2_EARTH, R_EARTH_EQUATORIAL
 )
+from .orbit_layout import harmonic_orbits, resolve_orbit_layout
 
 
 class OrbitalSimulator:
@@ -22,7 +23,7 @@ class OrbitalSimulator:
     """
     
     def __init__(self, harmonic_A=2, harmonic_B=3, altitude_ref=ALTITUDE_REF,
-                 include_j2=True):
+                 include_j2=True, orbit_layout=None):
         """
         Initialize simulator with two satellites in harmonic orbits.
 
@@ -31,25 +32,23 @@ class OrbitalSimulator:
             harmonic_B: Harmonic multiple for satellite B (e.g., 3)
             altitude_ref: Reference altitude in meters
             include_j2: Enable J2 oblateness perturbation
+            orbit_layout: 'outside' (default) or 'inside' (legacy, below
+                ground). See core/orbit_layout.py.
         """
+        self.orbit_layout = resolve_orbit_layout(orbit_layout)
         self.mu = MU_EARTH
         self.R_earth = R_EARTH
         self.lambda_m = LAMBDA_RF
         self.include_j2 = include_j2
         
         # Calculate orbital parameters
-        a0 = R_EARTH + altitude_ref
-        T0 = 2 * np.pi * np.sqrt(a0**3 / self.mu)
-        
         self.mA = harmonic_A
         self.mB = harmonic_B
         
-        self.TA = T0 / self.mA
-        self.TB = T0 / self.mB
-        
-        # Semi-major axes (from Kepler's third law)
-        self.aA = a0 * self.mA**(-2/3)
-        self.aB = a0 * self.mB**(-2/3)
+        # Periods, and radii from Kepler's third law
+        (self.TA, self.TB), (self.aA, self.aB) = harmonic_orbits(
+            (harmonic_A, harmonic_B), altitude_ref, self.orbit_layout
+        )
         
         # Circular orbit velocities
         self.vA0 = np.sqrt(self.mu / self.aA)
