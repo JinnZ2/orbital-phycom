@@ -80,3 +80,24 @@ def harmonic_orbits(harmonics, altitude_ref=ALTITUDE_REF, orbit_layout=None):
             f"surface ({min(semi_major) / 1e3:.0f} km) in the 'outside' layout"
         )
     return [T0 * h for h in harmonics], semi_major
+
+
+def noise_altitude(harmonics=(2, 3, 5), altitude_ref=ALTITUDE_REF,
+                   orbit_layout=None):
+    """
+    Altitude the noise model should use for a set of orbits.
+
+    Outside: the lowest satellite, where leftover gravity error is largest.
+    Inside: 500 km, the value every published inside number was made with
+    (its formula has no meaning below ground).
+
+    Args:
+        harmonics, altitude_ref, orbit_layout: as in harmonic_orbits().
+
+    Returns:
+        Altitude in meters.
+    """
+    layout = resolve_orbit_layout(orbit_layout)
+    if layout == INSIDE:
+        return ALTITUDE_REF
+    return min(harmonic_orbits(harmonics, altitude_ref, layout)[1]) - R_EARTH

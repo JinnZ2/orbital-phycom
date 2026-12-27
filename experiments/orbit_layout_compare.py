@@ -3,9 +3,9 @@ Experiment: the 9-value codebook on orbits outside and inside the Earth,
 2026-12-26. Record: docs/ORBIT_LAYOUT.md.
 
 Questions
-  1. How many bits per seed does each layout carry, with the noise model as
-     shipped (its gravity residual fixed at 500 km altitude) and with that
-     residual moved to the height of the lowest satellite?
+  1. How many bits per seed does each layout carry, with the noise held at
+     500 km altitude (as it was for every orbit before 2026-12-26) and with
+     it at the height of the lowest satellite, range cost included?
   2. Why do the bits fall when the orbits move out? Test: hold the pushes,
      the noise and the number of samples fixed, and change only how much of
      an orbit the window covers.
@@ -148,9 +148,9 @@ def fano_bits(M, pe):
     return float(max(0.0, np.log2(M) - h - pe * np.log2(max(M - 1, 1))))
 
 
-def codebook_bits(waves, noise_altitude, trials, rng):
+def codebook_bits(waves, noise_altitude, trials, rng, link_range=None):
     """Best Fano lower bound over codebook sizes, as in net9_codebook.py."""
-    nm = PhaseRateNoiseModel(altitude=noise_altitude)
+    nm = PhaseRateNoiseModel(altitude=noise_altitude, link_range=link_range)
     n, T, _ = waves.shape
     X = waves.reshape(n, -1)
     X = X - X.mean(axis=0)          # shared part drops out of every distance
@@ -187,10 +187,10 @@ def lowest_altitude(layout):
 
 def main(trials=2000, seed=2026):
     pool = build_pool(256, np.random.default_rng(seed))
-    out = dict(trials=trials, pool=len(pool), layouts=[], window=[], forces=[])
+    out = dict(trials=trials, pool=len(pool), layouts=[], window=[], range=[], forces=[])
 
-    print("1. bits per seed by layout; noise residual at 500 km (as shipped)"
-          " and at the lowest satellite")
+    print("1. bits per seed by layout; noise held at 500 km and noise at the"
+          " lowest satellite (with range cost)")
     for layout in ('inside', 'outside'):
         for dv, steps in ((0.001, 3), (0.002, 3), (0.002, 6)):
             w = expand_net(pool, layout, steps=steps, deltaV_scale=dv)
@@ -206,7 +206,7 @@ def main(trials=2000, seed=2026):
                   f"sigma {a['sigma']:.3f})   {b['best']['bits_lower_bound']:5.2f} bits "
                   f"(M={b['best']['M']}, sigma {b['sigma']:.3f})", flush=True)
 
-    print("2. same pushes, noise and sample count; only the window length moves"
+    print("2. same pushes, noise (500 km) and sample count; only the window length moves"
           " (1 mm/s, 3 steps)")
     for layout in ('inside', 'outside'):
         periods, _ = harmonic_orbits(HARMONICS, orbit_layout=layout)
@@ -223,6 +223,21 @@ def main(trials=2000, seed=2026):
             print(f"   {layout:8s} window {share:5.3f} of an orbit ({3*period/60:6.1f} min)"
                   f"   {res['best']['bits_lower_bound']:5.2f} bits (M={res['best']['M']})"
                   f"   response {row['response_rms']:.4f} rad/s", flush=True)
+
+    print("   range check, outside, 1 mm/s, 3 steps, noise at own height")
+    w = expand_net(pool, 'outside')
+    for name, rng_m in (('no range cost', R_EARTH + ALTITUDE_REF),
+                        ('typical range (default)', None),
+                        ('longest pair in 30 min', 12671e3),
+                        ('longest possible pair', None)):
+        if name == 'longest possible pair':
+            radii = harmonic_orbits(HARMONICS, orbit_layout='outside')[1]
+            rng_m = radii[1] + radii[2]
+        res = codebook_bits(w, lowest_altitude('outside'), trials,
+                            np.random.default_rng(seed + 1), link_range=rng_m)
+        out['range'].append(dict(case=name, link_range_m=rng_m, **res))
+        print(f"   {name:24s} sigma {res['sigma']:.4f}   "
+              f"{res['best']['bits_lower_bound']:5.2f} bits", flush=True)
 
     print("3. largest phase-rate error over 900 s when the receiver leaves out"
           " sunlight and drag (500 km density)")

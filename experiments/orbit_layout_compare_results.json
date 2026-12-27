@@ -76,12 +76,12 @@
     ]
    },
    "noise_own_height": {
-    "sigma": 37.592233319254184,
+    "sigma": 37.59223038301162,
     "best": {
      "M": 2,
      "symbol_error_rate": 0.4305,
      "trials": 2000,
-     "dmin_over_sigma": 0.403850141923607,
+     "dmin_over_sigma": 0.4038501734674118,
      "bits_lower_bound": 0.013982385890023985
     },
     "rows": [
@@ -89,56 +89,56 @@
       "M": 2,
       "symbol_error_rate": 0.4305,
       "trials": 2000,
-      "dmin_over_sigma": 0.403850141923607,
+      "dmin_over_sigma": 0.4038501734674118,
       "bits_lower_bound": 0.013982385890023985
      },
      {
       "M": 4,
       "symbol_error_rate": 0.6985,
       "trials": 2000,
-      "dmin_over_sigma": 0.23398539439732452,
+      "dmin_over_sigma": 0.23398541267338496,
       "bits_lower_bound": 0.009786926770571025
      },
      {
       "M": 8,
       "symbol_error_rate": 0.8605,
       "trials": 2000,
-      "dmin_over_sigma": 0.12274663320276805,
+      "dmin_over_sigma": 0.12274664279022496,
       "bits_lower_bound": 0.0013432321531117175
      },
      {
       "M": 16,
       "symbol_error_rate": 0.933,
       "trials": 2000,
-      "dmin_over_sigma": 0.09255061276685075,
+      "dmin_over_sigma": 0.09255061999576603,
       "bits_lower_bound": 0.00024390710052690778
      },
      {
       "M": 32,
       "symbol_error_rate": 0.9615,
       "trials": 2000,
-      "dmin_over_sigma": 0.06435387076374234,
+      "dmin_over_sigma": 0.06435387579027503,
       "bits_lower_bound": 0.0011682847349971937
      },
      {
       "M": 64,
       "symbol_error_rate": 0.9795,
       "trials": 2000,
-      "dmin_over_sigma": 0.05125027093076508,
+      "dmin_over_sigma": 0.051250274933805746,
       "bits_lower_bound": 0.0010155441455168557
      },
      {
       "M": 128,
       "symbol_error_rate": 0.9895,
       "trials": 2000,
-      "dmin_over_sigma": 0.032029378455905914,
+      "dmin_over_sigma": 0.03202938095764693,
       "bits_lower_bound": 0.0006066108445459406
      },
      {
       "M": 256,
       "symbol_error_rate": 0.9965,
       "trials": 2000,
-      "dmin_over_sigma": 0.01440163248267669,
+      "dmin_over_sigma": 0.014401633607555045,
       "bits_lower_bound": 3.171159238402055e-05
      }
     ]
@@ -218,12 +218,12 @@
     ]
    },
    "noise_own_height": {
-    "sigma": 37.592233319254184,
+    "sigma": 37.59223038301162,
     "best": {
      "M": 2,
      "symbol_error_rate": 0.3425,
      "trials": 2000,
-     "dmin_over_sigma": 0.8077002859837445,
+     "dmin_over_sigma": 0.8077003490713544,
      "bits_lower_bound": 0.07280903409894446
     },
     "rows": [
@@ -231,56 +231,56 @@
       "M": 2,
       "symbol_error_rate": 0.3425,
       "trials": 2000,
-      "dmin_over_sigma": 0.8077002859837445,
+      "dmin_over_sigma": 0.8077003490713544,
       "bits_lower_bound": 0.07280903409894446
      },
      {
       "M": 4,
       "symbol_error_rate": 0.6485,
       "trials": 2000,
-      "dmin_over_sigma": 0.4679705739900811,
+      "dmin_over_sigma": 0.4679706105421852,
       "bits_lower_bound": 0.036751265231466546
      },
      {
       "M": 8,
       "symbol_error_rate": 0.834,
       "trials": 2000,
-      "dmin_over_sigma": 0.2454929915479394,
+      "dmin_over_sigma": 0.24549301072283178,
       "bits_lower_bound": 0.010193836198310269
      },
      {
       "M": 16,
       "symbol_error_rate": 0.919,
       "trials": 2000,
-      "dmin_over_sigma": 0.18510153240667845,
+      "dmin_over_sigma": 0.185101546864533,
       "bits_lower_bound": 0.003874554341961378
      },
      {
       "M": 32,
       "symbol_error_rate": 0.951,
       "trials": 2000,
-      "dmin_over_sigma": 0.12870795048676623,
+      "dmin_over_sigma": 0.12870796053984793,
       "bits_lower_bound": 0.006425562370035998
      },
      {
       "M": 64,
       "symbol_error_rate": 0.9765,
       "trials": 2000,
-      "dmin_over_sigma": 0.10250050679167431,
+      "dmin_over_sigma": 0.1025005147977529,
       "bits_lower_bound": 0.0025212504451213036
      },
      {
       "M": 128,
       "symbol_error_rate": 0.987,
       "trials": 2000,
-      "dmin_over_sigma": 0.06405874633216502,
+      "dmin_over_sigma": 0.06405875133564622,
       "bits_lower_bound": 0.002086138718084385
      },
      {
       "M": 256,
       "symbol_error_rate": 0.996,
       "trials": 2000,
-      "dmin_over_sigma": 0.028803262367516125,
+      "dmin_over_sigma": 0.028803264617272634,
       "bits_lower_bound": 1.6165662994893637e-06
      }
     ]
@@ -360,12 +360,12 @@
     ]
    },
    "noise_own_height": {
-    "sigma": 37.592233319254184,
+    "sigma": 37.59223038301162,
     "best": {
      "M": 2,
      "symbol_error_rate": 0.013,
      "trials": 2000,
-     "dmin_over_sigma": 4.464011249844394,
+     "dmin_over_sigma": 4.464011598518035,
      "bits_lower_bound": 0.8999179245622116
     },
     "rows": [
@@ -373,56 +373,56 @@
       "M": 2,
       "symbol_error_rate": 0.013,
       "trials": 2000,
-      "dmin_over_sigma": 4.464011249844394,
+      "dmin_over_sigma": 4.464011598518035,
       "bits_lower_bound": 0.8999179245622116
      },
      {
       "M": 4,
       "symbol_error_rate": 0.2295,
       "trials": 2000,
-      "dmin_over_sigma": 1.9627343820108751,
+      "dmin_over_sigma": 1.962734535315539,
       "bits_lower_bound": 0.8591124336255185
      },
      {
       "M": 8,
       "symbol_error_rate": 0.5415,
       "trials": 2000,
-      "dmin_over_sigma": 1.1346838102541377,
+      "dmin_over_sigma": 1.1346838988816776,
       "bits_lower_bound": 0.48479239421196185
      },
      {
       "M": 16,
       "symbol_error_rate": 0.723,
       "trials": 2000,
-      "dmin_over_sigma": 0.6801308048127465,
+      "dmin_over_sigma": 0.6801308579361978,
       "bits_lower_bound": 0.3239872728242372
      },
      {
       "M": 32,
       "symbol_error_rate": 0.8595,
       "trials": 2000,
-      "dmin_over_sigma": 0.44284327686334896,
+      "dmin_over_sigma": 0.44284331145281774,
       "bits_lower_bound": 0.15632150098782738
      },
      {
       "M": 64,
       "symbol_error_rate": 0.928,
       "trials": 2000,
-      "dmin_over_sigma": 0.30969853866021824,
+      "dmin_over_sigma": 0.3096985628500581,
       "bits_lower_bound": 0.07974090991222305
      },
      {
       "M": 128,
       "symbol_error_rate": 0.962,
       "trials": 2000,
-      "dmin_over_sigma": 0.16466160375842054,
+      "dmin_over_sigma": 0.1646616166197593,
       "bits_lower_bound": 0.0438394387607266
      },
      {
       "M": 256,
       "symbol_error_rate": 0.977,
       "trials": 2000,
-      "dmin_over_sigma": 0.09040948200402447,
+      "dmin_over_sigma": 0.09040948906570095,
       "bits_lower_bound": 0.0315481451892321
      }
     ]
@@ -502,70 +502,70 @@
     ]
    },
    "noise_own_height": {
-    "sigma": 0.08323277152518535,
+    "sigma": 0.08548482193179759,
     "best": {
      "M": 128,
-     "symbol_error_rate": 0.05,
+     "symbol_error_rate": 0.057,
      "trials": 2000,
-     "dmin_over_sigma": 3.0106953810456885,
-     "bits_lower_bound": 6.364168808545435
+     "dmin_over_sigma": 2.9313802745291304,
+     "bits_lower_bound": 6.286225883915906
     },
     "rows": [
      {
       "M": 2,
       "symbol_error_rate": 0.0,
       "trials": 2000,
-      "dmin_over_sigma": 89.21697585984377,
+      "dmin_over_sigma": 86.86660391987323,
       "bits_lower_bound": 1.0
      },
      {
       "M": 4,
       "symbol_error_rate": 0.0,
       "trials": 2000,
-      "dmin_over_sigma": 58.77358135887786,
+      "dmin_over_sigma": 57.225223828193414,
       "bits_lower_bound": 2.0
      },
      {
       "M": 8,
       "symbol_error_rate": 0.0,
       "trials": 2000,
-      "dmin_over_sigma": 26.9580526647531,
+      "dmin_over_sigma": 26.247857660620458,
       "bits_lower_bound": 3.0
      },
      {
       "M": 16,
       "symbol_error_rate": 0.0,
       "trials": 2000,
-      "dmin_over_sigma": 17.635288930240154,
+      "dmin_over_sigma": 17.170696986213436,
       "bits_lower_bound": 4.0
      },
      {
       "M": 32,
       "symbol_error_rate": 0.0,
       "trials": 2000,
-      "dmin_over_sigma": 9.187019240916687,
+      "dmin_over_sigma": 8.944992294500775,
       "bits_lower_bound": 5.0
      },
      {
       "M": 64,
-      "symbol_error_rate": 0.002,
+      "symbol_error_rate": 0.0035,
       "trials": 2000,
-      "dmin_over_sigma": 5.107618310748454,
-      "bits_lower_bound": 5.967231368817499
+      "dmin_over_sigma": 4.973060928120714,
+      "bits_lower_bound": 5.945484431689986
      },
      {
       "M": 128,
-      "symbol_error_rate": 0.05,
+      "symbol_error_rate": 0.057,
       "trials": 2000,
-      "dmin_over_sigma": 3.0106953810456885,
-      "bits_lower_bound": 6.364168808545435
+      "dmin_over_sigma": 2.9313802745291304,
+      "bits_lower_bound": 6.286225883915906
      },
      {
       "M": 256,
-      "symbol_error_rate": 0.3415,
+      "symbol_error_rate": 0.353,
       "trials": 2000,
-      "dmin_over_sigma": 1.1843663175195298,
-      "bits_lower_bound": 4.343681427045594
+      "dmin_over_sigma": 1.1531648412027669,
+      "bits_lower_bound": 4.241274426480615
      }
     ]
    }
@@ -644,12 +644,12 @@
     ]
    },
    "noise_own_height": {
-    "sigma": 0.08323277152518535,
+    "sigma": 0.08548482193179759,
     "best": {
      "M": 128,
      "symbol_error_rate": 0.001,
      "trials": 2000,
-     "dmin_over_sigma": 6.021390487072593,
+     "dmin_over_sigma": 5.862760281284695,
      "bits_lower_bound": 6.981603557575767
     },
     "rows": [
@@ -657,57 +657,57 @@
       "M": 2,
       "symbol_error_rate": 0.0,
       "trials": 2000,
-      "dmin_over_sigma": 178.4339516495246,
+      "dmin_over_sigma": 173.73320777143192,
       "bits_lower_bound": 1.0
      },
      {
       "M": 4,
       "symbol_error_rate": 0.0,
       "trials": 2000,
-      "dmin_over_sigma": 117.54715794991361,
+      "dmin_over_sigma": 114.45044301415088,
       "bits_lower_bound": 2.0
      },
      {
       "M": 8,
       "symbol_error_rate": 0.0,
       "trials": 2000,
-      "dmin_over_sigma": 53.91610106949328,
+      "dmin_over_sigma": 52.49571117345568,
       "bits_lower_bound": 3.0
      },
      {
       "M": 16,
       "symbol_error_rate": 0.0,
       "trials": 2000,
-      "dmin_over_sigma": 35.270578666538114,
+      "dmin_over_sigma": 34.34139475724953,
       "bits_lower_bound": 4.0
      },
      {
       "M": 32,
       "symbol_error_rate": 0.0,
       "trials": 2000,
-      "dmin_over_sigma": 18.374053913110558,
+      "dmin_over_sigma": 17.889999613750263,
       "bits_lower_bound": 5.0
      },
      {
       "M": 64,
       "symbol_error_rate": 0.0,
       "trials": 2000,
-      "dmin_over_sigma": 10.215240464319184,
+      "dmin_over_sigma": 9.946125597826674,
       "bits_lower_bound": 6.0
      },
      {
       "M": 128,
       "symbol_error_rate": 0.001,
       "trials": 2000,
-      "dmin_over_sigma": 6.021390487072593,
+      "dmin_over_sigma": 5.862760281284695,
       "bits_lower_bound": 6.981603557575767
      },
      {
       "M": 256,
-      "symbol_error_rate": 0.083,
+      "symbol_error_rate": 0.091,
       "trials": 2000,
-      "dmin_over_sigma": 2.3687325044645156,
-      "bits_lower_bound": 6.923806008817087
+      "dmin_over_sigma": 2.3063295552709033,
+      "bits_lower_bound": 6.832714928974282
      }
     ]
    }
@@ -786,12 +786,12 @@
     ]
    },
    "noise_own_height": {
-    "sigma": 0.08323277152518535,
+    "sigma": 0.08548482193179759,
     "best": {
      "M": 256,
      "symbol_error_rate": 0.0,
      "trials": 2000,
-     "dmin_over_sigma": 6.485376190347855,
+     "dmin_over_sigma": 6.314522537541994,
      "bits_lower_bound": 8.0
     },
     "rows": [
@@ -799,56 +799,56 @@
       "M": 2,
       "symbol_error_rate": 0.0,
       "trials": 2000,
-      "dmin_over_sigma": 464.82803059222937,
+      "dmin_over_sigma": 452.58239292645544,
       "bits_lower_bound": 1.0
      },
      {
       "M": 4,
       "symbol_error_rate": 0.0,
       "trials": 2000,
-      "dmin_over_sigma": 301.58374019638336,
+      "dmin_over_sigma": 293.6386831746962,
       "bits_lower_bound": 2.0
      },
      {
       "M": 8,
       "symbol_error_rate": 0.0,
       "trials": 2000,
-      "dmin_over_sigma": 143.81373966264331,
+      "dmin_over_sigma": 140.02504614296703,
       "bits_lower_bound": 3.0
      },
      {
       "M": 16,
       "symbol_error_rate": 0.0,
       "trials": 2000,
-      "dmin_over_sigma": 88.12366126753378,
+      "dmin_over_sigma": 85.80209209648206,
       "bits_lower_bound": 4.0
      },
      {
       "M": 32,
       "symbol_error_rate": 0.0,
       "trials": 2000,
-      "dmin_over_sigma": 49.22632667902712,
+      "dmin_over_sigma": 47.929486298380624,
       "bits_lower_bound": 5.0
      },
      {
       "M": 64,
       "symbol_error_rate": 0.0,
       "trials": 2000,
-      "dmin_over_sigma": 28.279597895265784,
+      "dmin_over_sigma": 27.53458751213981,
       "bits_lower_bound": 6.0
      },
      {
       "M": 128,
       "symbol_error_rate": 0.0,
       "trials": 2000,
-      "dmin_over_sigma": 16.36062677634902,
+      "dmin_over_sigma": 15.929615102563186,
       "bits_lower_bound": 7.0
      },
      {
       "M": 256,
       "symbol_error_rate": 0.0,
       "trials": 2000,
-      "dmin_over_sigma": 6.485376190347855,
+      "dmin_over_sigma": 6.314522537541994,
       "bits_lower_bound": 8.0
      }
     ]
@@ -1717,6 +1717,288 @@
      "trials": 2000,
      "dmin_over_sigma": 1.1132583619995122,
      "bits_lower_bound": 2.6682812903454245
+    }
+   ]
+  }
+ ],
+ "range": [
+  {
+   "case": "no range cost",
+   "link_range_m": 6871000.0,
+   "sigma": 0.08323277152518535,
+   "best": {
+    "M": 128,
+    "symbol_error_rate": 0.05,
+    "trials": 2000,
+    "dmin_over_sigma": 3.0106953810456885,
+    "bits_lower_bound": 6.364168808545435
+   },
+   "rows": [
+    {
+     "M": 2,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "dmin_over_sigma": 89.21697585984377,
+     "bits_lower_bound": 1.0
+    },
+    {
+     "M": 4,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "dmin_over_sigma": 58.77358135887786,
+     "bits_lower_bound": 2.0
+    },
+    {
+     "M": 8,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "dmin_over_sigma": 26.9580526647531,
+     "bits_lower_bound": 3.0
+    },
+    {
+     "M": 16,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "dmin_over_sigma": 17.635288930240154,
+     "bits_lower_bound": 4.0
+    },
+    {
+     "M": 32,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "dmin_over_sigma": 9.187019240916687,
+     "bits_lower_bound": 5.0
+    },
+    {
+     "M": 64,
+     "symbol_error_rate": 0.002,
+     "trials": 2000,
+     "dmin_over_sigma": 5.107618310748454,
+     "bits_lower_bound": 5.967231368817499
+    },
+    {
+     "M": 128,
+     "symbol_error_rate": 0.05,
+     "trials": 2000,
+     "dmin_over_sigma": 3.0106953810456885,
+     "bits_lower_bound": 6.364168808545435
+    },
+    {
+     "M": 256,
+     "symbol_error_rate": 0.3415,
+     "trials": 2000,
+     "dmin_over_sigma": 1.1843663175195298,
+     "bits_lower_bound": 4.343681427045594
+    }
+   ]
+  },
+  {
+   "case": "typical range (default)",
+   "link_range_m": null,
+   "sigma": 0.08548482193179759,
+   "best": {
+    "M": 128,
+    "symbol_error_rate": 0.057,
+    "trials": 2000,
+    "dmin_over_sigma": 2.9313802745291304,
+    "bits_lower_bound": 6.286225883915906
+   },
+   "rows": [
+    {
+     "M": 2,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "dmin_over_sigma": 86.86660391987323,
+     "bits_lower_bound": 1.0
+    },
+    {
+     "M": 4,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "dmin_over_sigma": 57.225223828193414,
+     "bits_lower_bound": 2.0
+    },
+    {
+     "M": 8,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "dmin_over_sigma": 26.247857660620458,
+     "bits_lower_bound": 3.0
+    },
+    {
+     "M": 16,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "dmin_over_sigma": 17.170696986213436,
+     "bits_lower_bound": 4.0
+    },
+    {
+     "M": 32,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "dmin_over_sigma": 8.944992294500775,
+     "bits_lower_bound": 5.0
+    },
+    {
+     "M": 64,
+     "symbol_error_rate": 0.0035,
+     "trials": 2000,
+     "dmin_over_sigma": 4.973060928120714,
+     "bits_lower_bound": 5.945484431689986
+    },
+    {
+     "M": 128,
+     "symbol_error_rate": 0.057,
+     "trials": 2000,
+     "dmin_over_sigma": 2.9313802745291304,
+     "bits_lower_bound": 6.286225883915906
+    },
+    {
+     "M": 256,
+     "symbol_error_rate": 0.353,
+     "trials": 2000,
+     "dmin_over_sigma": 1.1531648412027669,
+     "bits_lower_bound": 4.241274426480615
+    }
+   ]
+  },
+  {
+   "case": "longest pair in 30 min",
+   "link_range_m": 12671000.0,
+   "sigma": 0.08676344741757588,
+   "best": {
+    "M": 128,
+    "symbol_error_rate": 0.0595,
+    "trials": 2000,
+    "dmin_over_sigma": 2.8881807747503623,
+    "bits_lower_bound": 6.258716360970356
+   },
+   "rows": [
+    {
+     "M": 2,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "dmin_over_sigma": 85.58645822556488,
+     "bits_lower_bound": 1.0
+    },
+    {
+     "M": 4,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "dmin_over_sigma": 56.38190061094106,
+     "bits_lower_bound": 2.0
+    },
+    {
+     "M": 8,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "dmin_over_sigma": 25.861045232681455,
+     "bits_lower_bound": 3.0
+    },
+    {
+     "M": 16,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "dmin_over_sigma": 16.91765389688707,
+     "bits_lower_bound": 4.0
+    },
+    {
+     "M": 32,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "dmin_over_sigma": 8.813170709971132,
+     "bits_lower_bound": 5.0
+    },
+    {
+     "M": 64,
+     "symbol_error_rate": 0.004,
+     "trials": 2000,
+     "dmin_over_sigma": 4.899773355596995,
+     "bits_lower_bound": 5.938468519983722
+    },
+    {
+     "M": 128,
+     "symbol_error_rate": 0.0595,
+     "trials": 2000,
+     "dmin_over_sigma": 2.8881807747503623,
+     "bits_lower_bound": 6.258716360970356
+    },
+    {
+     "M": 256,
+     "symbol_error_rate": 0.358,
+     "trials": 2000,
+     "dmin_over_sigma": 1.1361707498065476,
+     "bits_lower_bound": 4.197010963935565
+    }
+   ]
+  },
+  {
+   "case": "longest possible pair",
+   "link_range_m": 34383181.82745024,
+   "sigma": 0.11374512017940303,
+   "best": {
+    "M": 64,
+    "symbol_error_rate": 0.019,
+    "trials": 2000,
+    "dmin_over_sigma": 3.73748981253756,
+    "bits_lower_bound": 5.750643268567916
+   },
+   "rows": [
+    {
+     "M": 2,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "dmin_over_sigma": 65.28434939624789,
+     "bits_lower_bound": 1.0
+    },
+    {
+     "M": 4,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "dmin_over_sigma": 43.00745439667835,
+     "bits_lower_bound": 2.0
+    },
+    {
+     "M": 8,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "dmin_over_sigma": 19.72650285718029,
+     "bits_lower_bound": 3.0
+    },
+    {
+     "M": 16,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "dmin_over_sigma": 12.904588539677016,
+     "bits_lower_bound": 4.0
+    },
+    {
+     "M": 32,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "dmin_over_sigma": 6.722583547062489,
+     "bits_lower_bound": 5.0
+    },
+    {
+     "M": 64,
+     "symbol_error_rate": 0.019,
+     "trials": 2000,
+     "dmin_over_sigma": 3.73748981253756,
+     "bits_lower_bound": 5.750643268567916
+    },
+    {
+     "M": 128,
+     "symbol_error_rate": 0.1455,
+     "trials": 2000,
+     "dmin_over_sigma": 2.2030705175507235,
+     "bits_lower_bound": 5.384682850297979
+    },
+    {
+     "M": 256,
+     "symbol_error_rate": 0.483,
+     "trials": 2000,
+     "dmin_over_sigma": 0.8666577603746616,
+     "bits_lower_bound": 3.1395613284655846
     }
    ]
   }

@@ -14,6 +14,7 @@ import numpy as np
 from scipy.optimize import minimize
 from .seed_expander import ThreeSatelliteExpander
 from .noise_model import PhaseRateNoiseModel
+from .orbit_layout import noise_altitude
 from .seed_integrity import project_to_domain, sample_domain
 
 
@@ -84,7 +85,8 @@ class SeedRecoverer:
             truth: Clean phase-rate array (N x 3)
         """
         if noise_model is None:
-            noise_model = PhaseRateNoiseModel()
+            noise_model = PhaseRateNoiseModel(altitude=noise_altitude(
+                self.expander.harmonics, orbit_layout=self.expander.orbit_layout))
 
         times, truth = self.forward_model(seed)
         n_samples = len(times)

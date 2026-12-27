@@ -201,7 +201,7 @@ def generate_exercise_solutions():
     print("[3/4] Generating exercise_solutions.json...")
     expander = ThreeSatelliteExpander(harmonics=(2, 3, 5), include_j2=True,
                                       orbit_layout=ORBIT_LAYOUT)
-    noise_model = PhaseRateNoiseModel()
+    noise_model = PhaseRateNoiseModel(orbit_layout=ORBIT_LAYOUT)
     analyzer = DetectionAnalyzer(include_j2=True, orbit_layout=ORBIT_LAYOUT)
 
     solutions = {}

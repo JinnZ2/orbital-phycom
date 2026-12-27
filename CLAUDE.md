@@ -148,7 +148,7 @@ All names follow PEP 8:
 7. **Only 9 of 15 seed values are recoverable** (2026-12-16): directional magnitudes are summed into one impulse per satellite; see core/Fixes.md item 7 and `seed_integrity.net_components()`
 8. **No measurable information at the default operating point** (2026-12-16 benchmark): recovery net RMSE 0.293 vs 0.315 for a random in-domain guess; status UNVERIFIED in 6 of 6; see core/Fixes.md item 8. Corrected the same day (item 10): this holds for continuous recovery; a codebook over the 9 identifiable values decodes about 5.4 bits per seed at default settings
 9. **Exponential atmosphere ~3e-26 kg/m^3 at 500 km** (noted, not changed): drag is effectively zero at orbit; see core/Fixes.md item 9
-10. **Orbits moved outside the Earth** (2026-12-26): numbers in items 6 to 8 were measured on the old inside orbits; `PHYCOM_ORBIT_LAYOUT=inside` reproduces them. See docs/ORBIT_LAYOUT.md
+10. **Orbits moved outside the Earth** (2026-12-26): the noise model follows their height and range. Numbers in items 6 to 8 were measured on the old inside orbits; `PHYCOM_ORBIT_LAYOUT=inside` reproduces them. See docs/ORBIT_LAYOUT.md
 
 ## Testing
 

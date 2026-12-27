@@ -29,32 +29,53 @@ a whole run                PHYCOM_ORBIT_LAYOUT=inside python <any script here>
 a misspelled name          raises an error, never falls back
 ```
 
-Every number published here before 2026-12-26 came from the inside orbits. The second or third line gets it back.
+Every number published here before 2026-12-26 came from the inside orbits. The second or third line gets it back, noise included.
 
 ## What it costs
 
 Bits per seed, lower bound, same 15-minute window, 2,000 trials per row (`experiments/orbit_layout_compare.py`):
 
 ```
-                       noise as shipped           noise at the lowest
-                       (set for 500 km up)        satellite's own height
-                       inside     outside         inside     outside
-1 mm/s, 3 pushes        5.3        3.1             0.0        6.4
-2 mm/s, 3 pushes        6.9        4.4             0.1        7.0
-2 mm/s, 6 pushes        8.0*       6.2             0.9        8.0*
+                       before      orbits moved,      orbits and noise
+                       (inside)    noise at 500 km    both moved (default now)
+1 mm/s, 3 pushes        5.3         3.1                6.3
+2 mm/s, 3 pushes        6.9         4.4                7.0
+2 mm/s, 6 pushes        8.0*        6.2                8.0*
 
 * top of the 256-pattern list, so the true figure can be higher
 ```
 
-- **As shipped, the move costs 2 to 2.5 bits per seed.** The code runs this way today.
-- **That cost depends on a noise setting that did not move with the satellites.** The noise model's largest term is leftover gravity error, computed at 500 km altitude. It shrinks with the fourth power of distance. Put at the satellites' own height, the outside orbits carry more than the inside ones did.
-- The right-hand columns are a sensitivity check, not a new claim. The gravity term is treated as fresh random noise in every sample, while a real leftover would drift smoothly. For the inside orbits the formula has no meaning below ground.
+- **The move itself costs 2 to 2.5 bits per seed.** The middle column shows it: same noise, only the orbits change.
+- **The noise moved too, and that more than pays it back.** The owner's yes, 2026-12-26: "Add both", to noise height and signal loss with distance.
+
+## The noise, both halves
+
+The noise model used one height, 500 km, for every orbit, and one signal strength at every distance. Moving only the height would have counted the gain and skipped the cost.
+
+```
+                          at 500 km    outside orbits   why it moves
+leftover gravity error    0.514        0.081 rad/s      falls with the fourth power of distance
+receiver noise            0.016        0.025 rad/s      grows as the signal weakens with range
+clock                     0.011        0.011 rad/s      does not
+total                     0.515        0.085 rad/s
+
+range used                         1 mm/s, 3 pushes
+none                               6.4 bits
+typical, 10,907 km (default)       6.3
+longest pair in 30 min, 12,671     6.3
+longest these orbits allow, 34,383 5.8
+```
+
+- The stated signal strength, 30 dB, is taken to hold at 6,871 km, the model's own typical range at 500 km. That is an assumption, not a measured link.
+- One range is used for all three pairs. Real pairs run from 3,385 to 10,190 km in the first 15 minutes.
+- The gravity term is treated as fresh random noise in every sample. A real leftover would drift smoothly, so 6.3 bits is a model figure, not a claim about hardware.
+- The `inside` setting keeps the old noise, so old numbers come back exactly. Below ground the gravity formula has no meaning.
 
 ## Why the bits fall
 
 A push shows up between satellites only as they swing around, so what counts is the share of an orbit the window covers. Fifteen minutes is 32 to 79 percent of an inside orbit and 3 to 8 percent of an outside one.
 
-Test: same pushes, same noise, same number of samples, only the window length changes.
+Test: same pushes, same noise (500 km), same number of samples, only the window length changes.
 
 ```
 window, share of      response, rad/s         bits per seed
@@ -69,7 +90,7 @@ an orbit*             inside    outside       inside   outside
 * geometric mean of the three periods
 ```
 
-Up to half an orbit the two layouts give the same answer at the same share. The loss comes from the short window, not from the distance or the slower speed. Watching the outside orbits for about 2.4 hours instead of 15 minutes brings the 5.3 bits back, with no extra propellant and fewer seeds per day.
+Up to half an orbit the two layouts give the same answer at the same share. The loss comes from the short window, not from the distance or the slower speed. With the noise held at 500 km, watching the outside orbits for about 2.4 hours instead of 15 minutes brings the 5.3 bits back, with no extra propellant and fewer seeds per day.
 
 The same thing works in our favor for forces the receiver leaves out:
 
@@ -114,5 +135,5 @@ codebook results    a run on the outside orbits writes its own *_outside.json fi
 
 - A use for the inside orbits as a pure test bench: they see a push sooner. That is a reason to run `inside` for that test, not to change the default.
 - A layout from the list above that carries more bits at the same window and push, with every satellite above ground. That replaces `outside`.
-- A noise model for the real height that leaves these orbits unable to carry a seed in any window a user can wait for.
+- A better noise model, with smooth drift or a measured link, that takes the outside figure back down toward 3 bits.
 - An error in the window test above. If the loss is not the short window, the reasoning here is wrong and should be redone.

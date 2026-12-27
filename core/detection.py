@@ -13,6 +13,7 @@ import numpy as np
 from scipy.stats import norm, chi2
 from .seed_expander import ThreeSatelliteExpander
 from .noise_model import PhaseRateNoiseModel
+from .orbit_layout import noise_altitude
 
 
 class DetectionAnalyzer:
@@ -39,7 +40,8 @@ class DetectionAnalyzer:
             harmonics=harmonics, include_j2=include_j2,
             orbit_layout=orbit_layout
         )
-        self.noise_model = PhaseRateNoiseModel()
+        self.noise_model = PhaseRateNoiseModel(altitude=noise_altitude(
+            harmonics, orbit_layout=self.expander.orbit_layout))
 
     def compute_signal_energy(self, seed, baseline_seed=None,
                               steps=5, delta_v_scale=0.001,

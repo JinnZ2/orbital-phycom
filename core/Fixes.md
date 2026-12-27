@@ -293,12 +293,9 @@ operating point                 observation   best row                 bits per 
 
 Item 8 holds for continuous 15-value recovery, but its reading "no measurable information at the default operating point" was too strong: the channel carries about 5 bits per seed when the message set is a codebook. Continuous fits reach lower residual cost than the true seed, so they fit the noise; the loss is per-value precision. Not tested: a whitened decoder, other codebook designs, sender/receiver model mismatch, real tracking noise.
 
-11. **The satellites were inside the Earth; they are outside now** (2026-12-26, found in PR 20). Periods were T0 / h, which put the orbits at 4,328 / 3,303 / 2,350 km against a radius of 6,371 km. The default is now T0 * h: 10,907 / 14,292 / 20,091 km. Items 7 to 10 were measured on the old orbits; `PHYCOM_ORBIT_LAYOUT=inside` reproduces them. Reason, cost and what would send us back: `docs/ORBIT_LAYOUT.md`. Found on the way, not changed here:
+11. **The satellites were inside the Earth; they are outside now** (2026-12-26, found in PR 20). Periods were T0 / h, which put the orbits at 4,328 / 3,303 / 2,350 km against a radius of 6,371 km. The default is now T0 * h: 10,907 / 14,292 / 20,091 km. Items 7 to 10 were measured on the old orbits; `PHYCOM_ORBIT_LAYOUT=inside` reproduces them. Reason, cost and what would send us back: `docs/ORBIT_LAYOUT.md`. The noise model changed with them: it used 500 km for every orbit and computed a typical range it never used. It now takes the lowest satellite's height, and signal power falls with range squared (`PhaseRateNoiseModel`, `link_range`). Inside keeps the old noise. Found on the way, not changed here:
 
 ```
-noise height       PhaseRateNoiseModel computes its largest term, leftover gravity error, at 500 km
-                   altitude whatever orbit is modeled. At 4,536 km it is about 6 times smaller
-                   in total. Bits per seed on the outside orbits: 3.1 as shipped, 6.4 at that height
 fractional h       expander_config() stores harmonics as int(h), so (1/2, 1/3, 1/5) and any other
                    set of fractions below 1 share the identity of (0, 0, 0). The layout setting
                    avoids fractions; the rounding itself is still there

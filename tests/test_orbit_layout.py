@@ -13,7 +13,8 @@ import pytest
 from core import seed_integrity as si
 from core.detection import DetectionAnalyzer
 from core.enhanced_recovery import EnhancedRecoverer
-from core.orbit_layout import ORBIT_LAYOUT_ENV, harmonic_orbits
+from core.noise_model import PhaseRateNoiseModel
+from core.orbit_layout import ORBIT_LAYOUT_ENV, harmonic_orbits, noise_altitude
 from core.orbital_dynamics import OrbitalSimulator
 from core.physics_constants import R_EARTH
 from core.seed_expander import ThreeSatelliteExpander
@@ -128,6 +129,40 @@ class TestSavedThingsKeepTheirMeaning:
         stride = max(1, len(p) // 20)
         assert np.allclose(p[::stride, 0], saved["downsampled_phase_rates_AB"],
                            rtol=0, atol=1e-3)
+
+
+class TestNoiseFollowsTheOrbits:
+
+    # total_noise_std(300) before 2026-12-26, saved in exercise_solutions.json
+    OLD_SIGMA = 0.5146124312708547
+
+    def test_inside_noise_is_the_old_noise(self):
+        nm = PhaseRateNoiseModel(orbit_layout="inside")
+        assert nm.altitude == 500e3 and nm.range_factor == 1.0
+        assert np.isclose(nm.total_noise_std(300.0), self.OLD_SIGMA, rtol=1e-12)
+
+    def test_outside_noise_sits_at_the_lowest_satellite(self):
+        nm = PhaseRateNoiseModel(orbit_layout="outside")
+        low = min(ThreeSatelliteExpander(orbit_layout="outside").semi_major) - R_EARTH
+        assert nm.altitude == low == noise_altitude(orbit_layout="outside")
+        assert nm.perturbation_residual_std() < 0.2 * self.OLD_SIGMA
+
+    def test_thermal_noise_grows_in_step_with_range(self):
+        near = PhaseRateNoiseModel(link_range=5e6)
+        far = PhaseRateNoiseModel(link_range=1e7)
+        assert np.isclose(far.thermal_noise_std(), 2 * near.thermal_noise_std())
+        assert far.perturbation_residual_std() == near.perturbation_residual_std()
+
+    def test_height_brings_its_range_cost(self):
+        low = PhaseRateNoiseModel(altitude=500e3)
+        high = PhaseRateNoiseModel(orbit_layout="outside")
+        ratio = high.thermal_noise_std() / low.thermal_noise_std()
+        assert np.isclose(ratio, 10907.0 / 6871.0, rtol=1e-4)
+
+    @pytest.mark.parametrize("layout", ["outside", "inside"])
+    def test_detection_uses_the_matching_noise(self, layout):
+        d = DetectionAnalyzer(orbit_layout=layout)
+        assert d.noise_model.altitude == noise_altitude(orbit_layout=layout)
 
 
 class TestSecondPropagator:
