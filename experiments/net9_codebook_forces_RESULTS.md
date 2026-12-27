@@ -1,5 +1,64 @@
 # 9-value codebook with SRP and drag (P5 forces): results (2026-12-26)
 
+## Correction, 2026-12-26: the first run tested drag about 10,000 times too weak
+
+`make_forces()` used `|v|` where drag needs `|v|**2` (commit 0b007c8; found by
+Claude in review of PR #20). It now matches `core/drag_force.py` at the same
+density (`tests/test_net9_codebook_forces.py`). The results table and the
+"common-mode" section further down are kept as first written and are
+SUPERSEDED for every scenario with forces (S1 to S3). The first JSON is in git
+history at 0b007c8; `net9_codebook_forces_results.json` now holds the rerun.
+
+Rerun, 400 trials, best row per scenario, bits per seed. "Claude" is the
+reviewer's separately reported rerun.
+
+```
+operating point  scenario                  best row          this run   Claude
+1 mm/s           S0 no forces              M=64,  Pe 3.75%   5.55       -
+1 mm/s           S1 shared forces          M=64,  Pe 4.0%    5.52       5.41
+1 mm/s           S2 decoder omits forces   M=16,  Pe 5.0%    3.52       3.18
+1 mm/s           S3 low vs mean density    M=16,  Pe 2.25%   3.76       3.45
+1 mm/s           S3 high vs mean density   M=2,   Pe 0%      1.00       1.00
+2 mm/s           S0 no forces              M=128, Pe 1.0%    6.85       -
+2 mm/s           S1 shared forces          M=128, Pe 1.0%    6.85       6.88
+2 mm/s           S2 decoder omits forces   M=64,  Pe 0%      6.00       5.77
+2 mm/s           S3 low vs mean density    M=128, Pe 9.0%    5.93       6.28
+2 mm/s           S3 high vs mean density   M=4,   Pe 0%      2.00       1.15
+```
+
+S1 is close to Claude's figures. S2 and S3 differ by up to 0.35 bit (0.85 bit
+for S3 high at 2 mm/s, a near-floor case). The cause of the differences was not
+examined; the reviewer's script and random stream were not available here.
+
+Corrected reading: with shared, exact forces the bit count is within 0.1 bit
+of the no-force baseline. When the decoder omits the forces or mis-models the
+density, bits are lost. Drag does not cancel.
+
+Why (default operating point, M=64 codebook, sigma = 0.515 rad/s, mean norm
+over the 512-entry pool):
+
+```
+waveform mismatch against the mean-density model    in sigma
+high density                                        15.5
+low density                                         2.6
+forces omitted                                      3.1
+codeword-varying part of the high mismatch          1.4e-5
+codebook minimum distance                           3.7
+```
+
+The mismatch is still almost the same for every codeword, so the first
+explanation failed on two counts: the size was wrong by the missing factor of
+|v|, and a common offset does not cancel in this decoder, which compares the
+observed waveform with absolute predicted waveforms. A decoder that first
+estimates and removes a common offset might recover the loss. UNTESTED.
+
+The 120-bit claim stays contradicted: no scenario exceeds 6.9 bits per seed.
+
+---
+
+Original text follows.
+
+
 Branch-only experiment for README Pathfinder P5 (the forces the shared model
 leaves out). Script: `experiments/net9_codebook_forces.py`; raw numbers:
 `net9_codebook_forces_results.json`. Nothing in `core/` was changed; the script
@@ -52,7 +111,7 @@ scenarios (per operating point)
   S3  truth: SRP + low/high drag; decoder: mean       density mis-modeled
 ```
 
-## Results (best row per scenario, 400 trials each)
+## Results (best row per scenario, 400 trials each) [SUPERSEDED, see correction above]
 
 ```
 operating point                    scenario                    best row        bits per seed
@@ -73,7 +132,7 @@ forces; the S0 rows here land within Monte Carlo variation of those numbers
 (different trial stream). Every forces scenario is within 0.1 bit of its
 baseline. Full rows in the JSON.
 
-## Why the forces barely move the number
+## Why the forces barely move the number [SUPERSEDED, see correction above]
 
 Drag and SRP displace every codeword's waveform almost identically. Measured
 on the pool (default operating point, phase-rate units, sigma = 0.515 rad/s
@@ -113,7 +172,7 @@ to all codewords, not because it is small. This says nothing about longer
 horizons: over many windows the drift accumulates and the shared model must
 be re-synchronized (estimate_reseed_interval(), not tested here).
 
-## What this means for the README's 120-bit claim
+## What this means for the README's 120-bit claim [figures superseded, see correction above]
 
 The 120-bit claim stays contradicted, now with the force side checked. With
 SRP and drag present in the true dynamics at published 500 km densities,
@@ -158,3 +217,5 @@ Not tested:
   unused P_SOLAR constant are untouched; the forces live in the experiment.
 
 Written by Perplexity Computer (self-reported model: GLM 5.3), 2026-12-26.
+Correction, rerun and superseded markers by Perplexity (self-reported model:
+Claude Sonnet 5.6), 2026-12-26.

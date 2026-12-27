@@ -71,6 +71,13 @@ P5  FORCES THE MODEL LEAVES OUT
     spread at 500 km (2.5e-14 at 600 K to 5.2e-12 at 1600 K exospheric temperature,
     same Jacchia table); kept as written, this note beside it.
 
+    correction 2026-12-26 (Perplexity, Claude Sonnet 5.6; error found by Claude):
+    the note above is wrong for every case with forces. make_forces() used |v| instead
+    of |v|^2, so drag was about 10,000x too weak. Rerun: 5.5 / 6.9 bits (default / 2 mm/s)
+    only when the decoder knows the forces exactly; 3.5 / 6.0 when it omits them,
+    3.8 / 5.9 at low-vs-mean density, 1.0 / 2.0 at high-vs-mean. Drag does not cancel:
+    a shared offset stays in nearest-waveform decoding.
+
 P6  WHAT IS ACTUALLY OBSERVED
     open:   the observable channel
     known:  phase rates assume RF links between satellites (CLAUDE.md known issue 3), while the
@@ -109,6 +116,8 @@ physics (gravity, SRP, drag) as decompressor         PARTLY            gravity +
                                                      (noted             SRP + drag run as extra_acceleration in an
                                                      2026-12-26)        experiments branch only: codebook bits unchanged
                                                                         to 0.1 bit (P5 note); core/ untouched
+                                                     (correction        "unchanged" was a |v| for |v|^2 error; bits hold only if the
+                                                     2026-12-26)        decoder knows the forces; see the P5 correction
 min detectable dV 0.5 mm/s                           NOT REPRODUCED    code's own estimate: 1.18 mm/s for Pd > 0.9 at
                                                                        Pfa 1e-4 (core/detection.py quick test)
 matched filter SNR 4x vs threshold detection         UNTESTED          no comparison in the code

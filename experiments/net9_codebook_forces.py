@@ -41,7 +41,10 @@ attitude dependence.
 
 Satellite drag parameters: Cd = 2.2, A = 1.0 m^2, m = 50 kg (the repo's
 SAT_*_DEFAULT), so Cd*A/m = 0.044 m^2/kg. Drag acts opposite the velocity
-vector with the case density held constant: rho * |v| * (Cd*A/m).
+vector with the case density held constant: 0.5 * rho * |v|**2 * (Cd*A/m).
+
+Correction 2026-12-26: the first run (commit 0b007c8) used |v| instead of
+|v|**2 in make_forces(), so the drag tested was about 10,000 times too weak.
 
 Scenarios (per operating point):
   S0 both models force-free                     (reproduces PR #19)
@@ -94,7 +97,7 @@ def make_forces(rho):
         v_mag = np.linalg.norm(v)
         a = A_SRP * SUN_DIR
         if v_mag > 0:
-            a = a - 0.5 * rho * v_mag * BALLISTIC * (v / v_mag)
+            a = a - 0.5 * rho * v_mag**2 * BALLISTIC * (v / v_mag)
         return a
     return extra
 
