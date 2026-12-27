@@ -19,6 +19,7 @@ Orbital PHYCOM (Physics-Based Communications via Orbital Deviation) is an ultra-
 ```
 core/                       # Orbital mechanics & seed expansion engines
   orbital_dynamics.py         # Orbital propagation with J2 perturbation + segmented impulses
+  orbit_layout.py             # Where the satellites sit: outside (default) or inside the Earth (legacy)
   seed_expander.py            # 3-satellite constellation seed expansion (VNB frame, J2-aware)
   noise_model.py              # Phase-rate noise sources + link budget analysis
   seed_recovery.py            # Inverse problem: noisy observations → seed reconstruction
@@ -68,7 +69,7 @@ ai/                         # AI agent entry point, navigation & training
     exercises.json              # Guided learning exercises
 
 Thermopylae/                # Orbital thermal ecosystem architecture (JSON specs)
-docs/                       # Documentation (QUICKSTART.md)
+docs/                       # QUICKSTART.md; ORBIT_LAYOUT.md (why the orbits moved, and the way back)
 ```
 
 ## Running the Code
@@ -147,6 +148,7 @@ All names follow PEP 8:
 7. **Only 9 of 15 seed values are recoverable** (2026-12-16): directional magnitudes are summed into one impulse per satellite; see core/Fixes.md item 7 and `seed_integrity.net_components()`
 8. **No measurable information at the default operating point** (2026-12-16 benchmark): recovery net RMSE 0.293 vs 0.315 for a random in-domain guess; status UNVERIFIED in 6 of 6; see core/Fixes.md item 8. Corrected the same day (item 10): this holds for continuous recovery; a codebook over the 9 identifiable values decodes about 5.4 bits per seed at default settings
 9. **Exponential atmosphere ~3e-26 kg/m^3 at 500 km** (noted, not changed): drag is effectively zero at orbit; see core/Fixes.md item 9
+10. **Orbits moved outside the Earth** (2026-12-26): numbers in items 6 to 8 were measured on the old inside orbits; `PHYCOM_ORBIT_LAYOUT=inside` reproduces them. See docs/ORBIT_LAYOUT.md
 
 ## Testing
 

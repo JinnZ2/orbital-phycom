@@ -7,6 +7,11 @@ instead of re-running expensive simulations for every query.**
 All datasets here are regeneratable from source via
 `generate_training_data.py`.
 
+**Note 2026-12-26:** `seed_output_pairs.json` and `exercise_solutions.json` were
+made on the old orbits inside the Earth, and now say `"orbit_layout": "inside"`.
+The default has since moved outside, so to compare a live run with them, build
+the model with `orbit_layout="inside"`. See `docs/ORBIT_LAYOUT.md`.
+
 ## Datasets
 
 ### `reference_seeds.json`
@@ -33,7 +38,7 @@ Pre-computed forward model outputs for each canonical seed. For every
 seed you get:
 - Full channel statistics (min/max/mean/std/total_energy) at full resolution
 - Downsampled phase-rate time series (~20 samples per channel)
-- Generation parameters (harmonics, delta_v_scale, symbol_period)
+- Generation parameters (harmonics, delta_v_scale, symbol_period, orbit_layout)
 
 **When to use**: To validate that your forward model or recovery produces
 expected outputs without running a fresh simulation. Compare your output's

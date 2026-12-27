@@ -2,6 +2,8 @@
 
 Branch-only experiment for Pathfinder P1 (encoding over what the orbit carries) and P2 (operating point). Script: `experiments/net9_codebook.py`; raw numbers: `net9_codebook_results.json`, `net9_codebook_results_wide.json`. Nothing in `core/` was changed.
 
+Note 2026-12-26: every number here was measured on the old inside orbits. The default has moved outside the Earth ([docs/ORBIT_LAYOUT.md](../docs/ORBIT_LAYOUT.md)). To reproduce: `PHYCOM_ORBIT_LAYOUT=inside python experiments/net9_codebook.py`.
+
 ```
 setup       9-value net seed (a, b, c per satellite) -> canonical 15-value seed with no opposing
             thrust -> unchanged ThreeSatelliteExpander; codebook = greedy farthest-point pick

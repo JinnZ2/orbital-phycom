@@ -8,6 +8,7 @@
       "description": "Orbital mechanics and seed expansion engines (foundational layer)",
       "files": {
         "orbital_dynamics.py": "Orbital propagation with J2 perturbation + segmented impulses",
+        "orbit_layout.py": "Where the satellites sit: outside (default) or inside the Earth (legacy); see docs/ORBIT_LAYOUT.md",
         "seed_expander.py": "3-satellite constellation seed expansion (VNB frame, J2-aware)",
         "noise_model.py": "Phase-rate noise sources + link budget analysis",
         "seed_recovery.py": "Inverse problem: noisy observations to seed reconstruction",
