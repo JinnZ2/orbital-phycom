@@ -53,6 +53,24 @@ P5  FORCES THE MODEL LEAVES OUT
             1e-12); a solar radiation pressure constant is defined but no expander uses it
     try:    a measured atmosphere and SRP as extra_acceleration; estimate_reseed_interval()
 
+    note 2026-12-26 (Perplexity Computer, GLM 5.3; draft PR, experiments branch only):
+    the measured-atmosphere half is run. SRP and drag at published 500 km densities
+    (U.S. Standard Atmosphere 1976 mean 5.2148e-13 kg/m^3; Jacchia 1971 exospheric
+    700 K low 6.99e-14, 1400 K high 3.23e-12) were added as extra_acceleration and the
+    PR #19 codebook test rerun: 5.5 bits per seed at the default point, 6.9 at 2 mm/s,
+    whether the decoder knows the forces, omits them, or mis-models the density by the
+    full low-to-high swing (experiments/net9_codebook_forces_RESULTS.md). Drag is not
+    small in delta-V (about the whole 1 mm/s budget per 900 s window at the mean
+    density, 6-11x at high solar activity) but acts common-mode across codewords, so
+    nearest-codeword decoding cancels it. Not tested: re-seed intervals and
+    multi-window drift; altitude-dependent density. New finding, untested: the
+    harmonic orbits used by the expander lie inside the Earth (semi-major axes
+    4328.5 / 3303.2 / 2349.8 km against R_EARTH 6371 km), so no published atmosphere
+    applies at the integration radii; the test used constant published 500 km values.
+    The "real air is ~1e-13 to 1e-12" line above is narrower than the published
+    spread at 500 km (2.5e-14 at 600 K to 5.2e-12 at 1600 K exospheric temperature,
+    same Jacchia table); kept as written, this note beside it.
+
 P6  WHAT IS ACTUALLY OBSERVED
     open:   the observable channel
     known:  phase rates assume RF links between satellites (CLAUDE.md known issue 3), while the
@@ -88,6 +106,9 @@ observations -> recovered seed ("reversible")        PARTLY            continuou
                                                      2026-12-16)       5% error at 64 patterns (Fixes.md 10)
 144 bits/day, 6,944x compression                     UNTESTED          no source for the baseline; packet with MAC is 296 bits
 physics (gravity, SRP, drag) as decompressor         PARTLY            gravity + J2 modeled; SRP unused; drag ~0 at orbit
+                                                     (noted             SRP + drag run as extra_acceleration in an
+                                                     2026-12-26)        experiments branch only: codebook bits unchanged
+                                                                        to 0.1 bit (P5 note); core/ untouched
 min detectable dV 0.5 mm/s                           NOT REPRODUCED    code's own estimate: 1.18 mm/s for Pd > 0.9 at
                                                                        Pfa 1e-4 (core/detection.py quick test)
 matched filter SNR 4x vs threshold detection         UNTESTED          no comparison in the code
