@@ -55,6 +55,10 @@ Scenarios (per operating point):
 
 Run from the repo root:
     python experiments/net9_codebook_forces.py [trials_per_M]
+
+The run uses the legacy inside orbits unless told otherwise. With PR #21 merged,
+    PHYCOM_ORBIT_LAYOUT=outside python experiments/net9_codebook_forces.py
+runs the outside orbits and writes net9_codebook_forces_results_outside.json.
 """
 
 import json
@@ -67,7 +71,7 @@ import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 
 from core.physics_constants import (
-    P_SOLAR, SAT_CD_DEFAULT, SAT_AREA_DEFAULT, SAT_MASS_DEFAULT, SAT_CR_DEFAULT
+    ALTITUDE_REF, P_SOLAR, SAT_CD_DEFAULT, SAT_AREA_DEFAULT, SAT_MASS_DEFAULT, SAT_CR_DEFAULT
 )
 from core.seed_expander import ThreeSatelliteExpander
 from core.noise_model import PhaseRateNoiseModel
@@ -89,6 +93,9 @@ RHO_500KM = {
 BALLISTIC = SAT_CD_DEFAULT * SAT_AREA_DEFAULT / SAT_MASS_DEFAULT
 A_SRP = P_SOLAR * SAT_CR_DEFAULT * SAT_AREA_DEFAULT / SAT_MASS_DEFAULT
 SUN_DIR = np.array([1.0, 0.0, 0.0])
+
+# Orbit radii (m) of the inside layout every result here was measured on.
+INSIDE_RADII = (4328.4588e3, 3303.2323e3, 2349.8489e3)
 
 
 def make_forces(rho):
@@ -148,7 +155,7 @@ def force_magnitudes():
     """Order-of-magnitude table for the results file (at |v| of each orbit)."""
     from core.physics_constants import MU_EARTH
     out = {}
-    for h, r in zip((2, 3, 5), (4328.4588e3, 3303.2323e3, 2349.8489e3)):
+    for h, r in zip((2, 3, 5), ThreeSatelliteExpander().semi_major):
         v = np.sqrt(MU_EARTH / r)
         out[f'sat_h{h}'] = dict(
             radius_km=round(r / 1e3, 1), speed_km_s=round(v / 1e3, 3),
@@ -169,7 +176,37 @@ SCENARIOS = ['S0_no_forces', 'S1_shared', 'S2_decoder_omits',
              'S3_low_vs_mean', 'S3_high_vs_mean']
 
 
+def select_layout():
+    """
+    Pick the orbit layout for this run: inside unless outside is asked for.
+
+    PR #21 adds core/orbit_layout.py with 'outside' as the default. The results
+    here were measured on the inside orbits, so this script stays on inside
+    unless PHYCOM_ORBIT_LAYOUT says otherwise. The setting drives the expander
+    and the noise model together; both are checked before anything runs.
+    Called only when run as a script, so importing this module changes nothing.
+    """
+    layout = os.environ.get('PHYCOM_ORBIT_LAYOUT') or 'inside'
+    os.environ['PHYCOM_ORBIT_LAYOUT'] = layout
+    radii = ThreeSatelliteExpander().semi_major
+    altitude = PhaseRateNoiseModel().altitude
+    inside_orbits = np.allclose(radii, INSIDE_RADII, rtol=1e-6)
+    inside_noise = altitude == ALTITUDE_REF
+    if (inside_orbits, inside_noise) != (layout == 'inside',) * 2:
+        raise RuntimeError(f'layout {layout!r} asked for, but the orbits are at '
+                           f'{radii} m and the noise model at {altitude} m')
+    return layout
+
+
+def results_path(layout):
+    """Results file for a layout; inside keeps the first name."""
+    suffix = '' if layout == 'inside' else '_' + layout
+    return os.path.join(os.path.dirname(__file__),
+                        f'net9_codebook_forces_results{suffix}.json')
+
+
 if __name__ == '__main__':
+    layout = select_layout()
     trials = int(sys.argv[1]) if len(sys.argv) > 1 else 400
     Ms = [2, 4, 8, 16, 32, 64, 128]
     seed = 2026
@@ -196,8 +233,8 @@ if __name__ == '__main__':
         for name, true_exp, dec_exp in pairs:
             out.append(run_case(name, op, true_exp, dec_exp, pool, trials, Ms,
                                np.random.default_rng(seed + 1)))
-    path = os.path.join(os.path.dirname(__file__), 'net9_codebook_forces_results.json')
+    path = results_path(layout)
     with open(path, 'w') as f:
-        json.dump(dict(ballistic=BALLISTIC, a_srp=A_SRP, rho=RHO_500KM,
+        json.dump(dict(orbit_layout=layout, ballistic=BALLISTIC, a_srp=A_SRP, rho=RHO_500KM,
                        force_magnitudes=force_magnitudes(), runs=out), f, indent=1)
     print('wrote', path)

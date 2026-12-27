@@ -15,27 +15,30 @@ reviewer's separately reported rerun.
 ```
 operating point  scenario                  best row          this run   Claude
 1 mm/s           S0 no forces              M=64,  Pe 3.75%   5.55       -
-1 mm/s           S1 shared forces          M=64,  Pe 4.0%    5.52       5.41
-1 mm/s           S2 decoder omits forces   M=16,  Pe 5.0%    3.52       3.18
-1 mm/s           S3 low vs mean density    M=16,  Pe 2.25%   3.76       3.45
+1 mm/s           S1 shared forces          M=64,  Pe 4.0%    5.52       5.49
+1 mm/s           S2 decoder omits forces   M=16,  Pe 5.0%    3.52       3.52
+1 mm/s           S3 low vs mean density    M=16,  Pe 2.25%   3.76       3.76
 1 mm/s           S3 high vs mean density   M=2,   Pe 0%      1.00       1.00
 2 mm/s           S0 no forces              M=128, Pe 1.0%    6.85       -
 2 mm/s           S1 shared forces          M=128, Pe 1.0%    6.85       6.88
-2 mm/s           S2 decoder omits forces   M=64,  Pe 0%      6.00       5.77
-2 mm/s           S3 low vs mean density    M=128, Pe 9.0%    5.93       6.28
-2 mm/s           S3 high vs mean density   M=4,   Pe 0%      2.00       1.15
+2 mm/s           S2 decoder omits forces   M=64,  Pe 0%      6.00       5.89
+2 mm/s           S3 low vs mean density    M=128, Pe 9.0%    5.93       6.12
+2 mm/s           S3 high vs mean density   M=4,   Pe 0%      2.00       2.00
 ```
 
-S1 is close to Claude's figures. S2 and S3 differ by up to 0.35 bit (0.85 bit
-for S3 high at 2 mm/s, a near-floor case). The cause of the differences was not
-examined; the reviewer's script and random stream were not available here.
+Note 2026-12-27: the Claude column is corrected, on figures supplied by the
+owner. Claude's first rerun skipped codebook sizes 4 and 16. The column first
+read 5.41 / 3.18 / 3.45 / 1.00 at 1 mm/s and 6.88 / 5.77 / 6.28 / 1.15 at
+2 mm/s (S1, S2, S3 low, S3 high). With all sizes (400 trials, pool 256) the two
+reruns differ by at most 0.19 bit (S3 low at 2 mm/s). The new figures are as
+reported; they were not rerun here from Claude's script.
 
 Corrected reading: with shared, exact forces the bit count is within 0.1 bit
 of the no-force baseline. When the decoder omits the forces or mis-models the
 density, bits are lost. Drag does not cancel.
 
 Why (default operating point, M=64 codebook, sigma = 0.515 rad/s, mean norm
-over the 512-entry pool):
+over the 472-entry pool; first written as 512, corrected 2026-12-27):
 
 ```
 waveform mismatch against the mean-density model    in sigma
@@ -53,6 +56,13 @@ observed waveform with absolute predicted waveforms. A decoder that first
 estimates and removes a common offset might recover the loss. UNTESTED.
 
 The 120-bit claim stays contradicted: no scenario exceeds 6.9 bits per seed.
+
+Note 2026-12-27: these numbers are for the legacy inside orbits. The script now
+holds both the orbits and the noise model to that layout by default, so a rerun
+after PR #21 (which makes outside orbits the default) does not overwrite them.
+PHYCOM_ORBIT_LAYOUT=outside runs the outside orbits and writes
+net9_codebook_forces_results_outside.json. No outside results with forces are
+reported yet.
 
 ---
 

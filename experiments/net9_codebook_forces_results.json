@@ -1,4 +1,5 @@
 {
+ "orbit_layout": "inside",
  "ballistic": 0.044000000000000004,
  "a_srp": 1.0944e-07,
  "rho": {
@@ -10,23 +11,23 @@
   "sat_h2": {
    "radius_km": 4328.5,
    "speed_km_s": 9.596,
-   "a_drag_ussra76": 1.0564886246756024e-06,
-   "a_drag_low": 1.4161339814532603e-07,
-   "a_drag_high": 6.543795078818355e-06
+   "a_drag_ussra76": 1.0564886327512609e-06,
+   "a_drag_low": 1.4161339922779996e-07,
+   "a_drag_high": 6.5437951288382535e-06
   },
   "sat_h3": {
    "radius_km": 3303.2,
    "speed_km_s": 10.985,
-   "a_drag_ussra76": 1.384391731873356e-06,
-   "a_drag_low": 1.855660467476175e-07,
-   "a_drag_high": 8.574797296063012e-06
+   "a_drag_ussra76": 1.3843917461811953e-06,
+   "a_drag_low": 1.855660486654628e-07,
+   "a_drag_high": 8.574797384684477e-06
   },
   "sat_h5": {
    "radius_km": 2349.8,
    "speed_km_s": 13.024,
-   "a_drag_ussra76": 1.946068738537618e-06,
-   "a_drag_low": 2.6085411679024983e-07,
-   "a_drag_high": 1.2053773923211834e-05
+   "a_drag_ussra76": 1.9460687005055807e-06,
+   "a_drag_low": 2.608541116923757e-07,
+   "a_drag_high": 1.2053773687644829e-05
   },
   "a_srp": 1.0944e-07
  },
@@ -104,7 +105,7 @@
      "bits_lower_bound": 5.016199461512109
     }
    ],
-   "seconds": 24.0
+   "seconds": 23.7
   },
   {
    "case": "S1_shared",
@@ -179,7 +180,7 @@
      "bits_lower_bound": 5.107964344758314
     }
    ],
-   "seconds": 34.1
+   "seconds": 36.1
   },
   {
    "case": "S2_decoder_omits",
@@ -254,7 +255,7 @@
      "bits_lower_bound": 1.5232868982226018
     }
    ],
-   "seconds": 58.2
+   "seconds": 59.4
   },
   {
    "case": "S3_low_vs_mean",
@@ -329,7 +330,7 @@
      "bits_lower_bound": 2.130025991671079
     }
    ],
-   "seconds": 69.4
+   "seconds": 71.4
   },
   {
    "case": "S3_high_vs_mean",
@@ -404,7 +405,7 @@
      "bits_lower_bound": 0.0064535725767118635
     }
    ],
-   "seconds": 69.2
+   "seconds": 72.0
   },
   {
    "case": "S0_no_forces",
@@ -479,7 +480,7 @@
      "bits_lower_bound": 6.849320017236367
     }
    ],
-   "seconds": 23.9
+   "seconds": 25.6
   },
   {
    "case": "S1_shared",
@@ -554,7 +555,7 @@
      "bits_lower_bound": 6.849320017236367
     }
    ],
-   "seconds": 35.6
+   "seconds": 36.1
   },
   {
    "case": "S2_decoder_omits",
@@ -629,7 +630,7 @@
      "bits_lower_bound": 5.084931145932533
     }
    ],
-   "seconds": 57.3
+   "seconds": 59.8
   },
   {
    "case": "S3_low_vs_mean",
@@ -704,7 +705,7 @@
      "bits_lower_bound": 5.934548561126402
     }
    ],
-   "seconds": 69.3
+   "seconds": 70.1
   },
   {
    "case": "S3_high_vs_mean",
@@ -779,7 +780,7 @@
      "bits_lower_bound": 0.1185985297674117
     }
    ],
-   "seconds": 69.3
+   "seconds": 70.8
   }
  ]
 }

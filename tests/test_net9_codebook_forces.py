@@ -28,5 +28,33 @@ class TestMakeForcesMatchesCoreDrag(unittest.TestCase):
                 np.testing.assert_allclose(drag, expected, rtol=1e-9, atol=1e-20)
 
 
+class TestLayoutSelection(unittest.TestCase):
+
+    def test_unset_means_inside_for_orbits_and_noise(self):
+        with mock.patch.dict(os.environ):
+            os.environ.pop('PHYCOM_ORBIT_LAYOUT', None)
+            self.assertEqual(forces.select_layout(), 'inside')
+            np.testing.assert_allclose(
+                forces.ThreeSatelliteExpander().semi_major,
+                forces.INSIDE_RADII, rtol=1e-6)
+            self.assertEqual(forces.PhaseRateNoiseModel().altitude,
+                             forces.ALTITUDE_REF)
+
+    def test_outside_is_honoured_or_refused(self):
+        """Never inside orbits under an outside label."""
+        with mock.patch.dict(os.environ, {'PHYCOM_ORBIT_LAYOUT': 'outside'}):
+            if hasattr(forces.ThreeSatelliteExpander(), 'orbit_layout'):
+                self.assertEqual(forces.select_layout(), 'outside')
+            else:
+                with self.assertRaises(RuntimeError):
+                    forces.select_layout()
+
+    def test_outside_has_its_own_results_file(self):
+        self.assertEqual(os.path.basename(forces.results_path('inside')),
+                         'net9_codebook_forces_results.json')
+        self.assertEqual(os.path.basename(forces.results_path('outside')),
+                         'net9_codebook_forces_results_outside.json')
+
+
 if __name__ == '__main__':
     unittest.main()
