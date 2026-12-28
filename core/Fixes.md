@@ -298,5 +298,18 @@ Item 8 holds for continuous 15-value recovery, but its reading "no measurable in
 ```
 fractional h       expander_config() stores harmonics as int(h), so (1/2, 1/3, 1/5) and any other
                    set of fractions below 1 share the identity of (0, 0, 0). The layout setting
-                   avoids fractions; the rounding itself is still there
+                   avoids fractions. Fixed 2026-12-28, item 12
 ```
+
+12. **Two different expanders could share one identity** (2026-12-28, found by DeepSeek in review WO-ORBITS1, reproduced here; older than the orbit move). `expander_config()` recorded an extra force by its `__qualname__`. Forces made by one factory share that name, so a sender on mean 500 km air and a receiver on high 500 km air had the same `expander_id`, and `open_seed()` answered VERIFIED.
+
+```
+receiver on the wrong air, 1 mm/s, 3 pushes      packets accepted   patterns read wrong
+inside orbits, 8 patterns, mean sent, high read  8 of 8             48%   (0% on the right air)
+inside orbits, 32 patterns                       32 of 32           93%   (7.5%)
+outside orbits, 8 patterns                       8 of 8             0%    (0%)
+outside orbits, 32 patterns                      32 of 32           2.8%  (0.2%)
+400 noisy trials each, codebook from 90 of the 472 pool patterns
+```
+
+The seed inside a packet always arrived right. What went wrong is the waveform each side expects from it. A force now names itself, parameters included, in `force_id`; without one `expander_id()` raises. Fractional harmonics keep their fraction ((2.5, 3, 5) used to pass as (2, 3, 5)). Identities with no extra force, with `constant_along_track`, or with whole-number harmonics are unchanged. What stays open: the name is the caller's word, so two forces given one name still match; `expansions_agree()` is the direct check.

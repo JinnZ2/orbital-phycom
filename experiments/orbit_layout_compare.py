@@ -74,7 +74,8 @@ def expand_net(nets, layout, steps=3, deltaV_scale=0.001, symbol_period=300.0,
         sample_dt: Seconds between samples.
         max_substep: Longest RK4 step in seconds.
         rho: None for gravity only, else add sunlight pressure (push fixed
-            along +x, away from a Sun on the -x side) and drag at this constant density in kg/m^3.
+            along +x, away from a Sun on the -x side) and drag at this
+            constant density in kg/m^3.
 
     Returns:
         Array (n, samples, 3), channels AB, BC, AC, in rad/s.
