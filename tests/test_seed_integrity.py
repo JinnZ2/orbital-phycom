@@ -167,6 +167,11 @@ class TestIdentity:
             orbit_layout="inside", extra_acceleration=si.constant_along_track(1e-8))
         assert si.expander_id(e, **KW) == CONSTANT_FORCE_ID
 
+    def test_fractional_harmonics_are_not_rounded(self):
+        ids = [si.expander_id(ThreeSatelliteExpander(harmonics=h), **KW)
+               for h in ((2, 3, 5), (2.0, 3.0, 5.0), (2.5, 3, 5))]
+        assert ids[0] == ids[1] != ids[2]
+
     def test_digest_survives_tolerance_noise(self):
         """Same integrator, tighter tolerance: values move ~1e-9 rad/s."""
         e1 = ThreeSatelliteExpander()

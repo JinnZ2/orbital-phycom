@@ -239,7 +239,8 @@ def expander_config(expander, steps, deltaV_scale, symbol_period):
         "atol": repr(float(getattr(expander, "ATOL", float("nan")))),
         "max_step_s": repr(float(getattr(expander, "MAX_STEP", float("nan")))),
         "sample_dt_s": repr(float(getattr(expander, "SAMPLE_DT", float("nan")))),
-        "harmonics": [int(h) for h in expander.harmonics],
+        "harmonics": [int(h) if float(h).is_integer() else repr(float(h))
+                      for h in expander.harmonics],
         "altitude_ref_m": repr(float(getattr(expander, "altitude_ref", float("nan")))),
         "include_j2": bool(expander.include_j2),
         "extra_acceleration": force_name(extra),
