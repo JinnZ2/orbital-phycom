@@ -46,7 +46,9 @@ class ThreeSatelliteExpander:
             extra_acceleration: Optional callable (r_vec, v_vec) -> acceleration
                 vector (m/s^2) added to every satellite. Use it to model a
                 force the shared model leaves out (drag, SRP) when measuring
-                drift. It is part of the expander identity.
+                drift. It is part of the expander identity, so it must carry a
+                force_id naming its parameters before a packet is sealed or
+                opened (core.seed_integrity.force_name).
             orbit_layout: 'outside' (default; periods T0 * h, all satellites
                 above ground) or 'inside' (legacy; periods T0 / h, below
                 ground). See core/orbit_layout.py and docs/ORBIT_LAYOUT.md.

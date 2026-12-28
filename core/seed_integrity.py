@@ -175,6 +175,38 @@ def net_components(seed):
 # OPH-1  Expander identity and expansion fingerprint
 # ---------------------------------------------------------------------------
 
+def force_name(extra):
+    """
+    The name an extra force goes by in the expander identity (OPH-1).
+
+    The identity cannot see inside a force. Two functions made by one factory
+    share a __qualname__ whatever numbers they were made with, and a repr can
+    carry a memory address, so neither tells forces apart. A force therefore
+    names itself in an attribute, parameters included:
+
+        force.force_id = f"drag(rho={rho!r})"
+
+    The name is the caller's word. Two different forces given one name still
+    share an identity; expansions_agree() on both ends is the direct check.
+
+    Returns:
+        None for no force, else the force_id string.
+
+    Raises:
+        ValueError when a force carries no force_id.
+    """
+    if extra is None:
+        return None
+    name = getattr(extra, "force_id", None)
+    if not isinstance(name, str) or not name.strip():
+        raise ValueError(
+            "extra_acceleration has no force_id, so this expander has no safe "
+            "identity: set force.force_id to a string naming the force and "
+            "every parameter in it, e.g. 'drag(rho=5.2e-13)'"
+        )
+    return name
+
+
 DEFAULT_QUANTUM = 1e-3      # rad/s; see expansion_digest()
 FRAGILE_FRACTION = 1e-3     # of a quantum; see expansion_digest()
 
@@ -189,6 +221,8 @@ def expander_config(expander, steps, deltaV_scale, symbol_period):
 
     Returns:
         Dict of plain values, stable under JSON with sorted keys.
+
+    An extra force without a force_id raises ValueError; see force_name().
 
     The orbit layout is listed only when it is not 'inside'. Every identity
     made before core/orbit_layout.py existed was made on the inside orbits
@@ -208,8 +242,7 @@ def expander_config(expander, steps, deltaV_scale, symbol_period):
         "harmonics": [int(h) for h in expander.harmonics],
         "altitude_ref_m": repr(float(getattr(expander, "altitude_ref", float("nan")))),
         "include_j2": bool(expander.include_j2),
-        "extra_acceleration": None if extra is None else getattr(
-            extra, "__qualname__", repr(extra)),
+        "extra_acceleration": force_name(extra),
         "mu": repr(float(MU_EARTH)),
         "j2": repr(float(J2_EARTH)),
         "r_earth": repr(float(R_EARTH)),
@@ -541,5 +574,5 @@ def constant_along_track(acceleration):
     def along_track(r_vec, v_vec):
         v = np.linalg.norm(v_vec)
         return np.zeros(3) if v == 0 else -acceleration * v_vec / v
-    along_track.__qualname__ = f"constant_along_track({acceleration!r})"
+    along_track.force_id = f"constant_along_track({acceleration!r})"
     return along_track

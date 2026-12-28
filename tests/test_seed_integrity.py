@@ -125,6 +125,48 @@ class TestIdentity:
         assert si.expander_id(e, **KW) != si.expander_id(
             e, steps=3, deltaV_scale=0.001, symbol_period=100.0)
 
+    @staticmethod
+    def _drag(rho, named=True):
+        """A force from a factory: one __qualname__, any density."""
+        def extra(r_vec, v_vec):
+            return -0.022 * rho * np.linalg.norm(v_vec) * v_vec
+        if named:
+            extra.force_id = f"drag(rho={rho!r})"
+        return extra
+
+    def test_same_factory_different_force_different_id(self):
+        """Published 500 km densities, mean and high (DeepSeek, WO-ORBITS1 R6)."""
+        mean, high = (ThreeSatelliteExpander(extra_acceleration=self._drag(rho))
+                      for rho in (5.2148e-13, 3.23e-12))
+        assert (mean.extra_acceleration.__qualname__
+                == high.extra_acceleration.__qualname__)
+        assert not np.array_equal(mean.expand_seed(KNOWN, **KW)[1],
+                                  high.expand_seed(KNOWN, **KW)[1])
+        id_mean, id_high = (si.expander_id(e, **KW) for e in (mean, high))
+        assert id_mean != id_high
+        out = si.open_seed(si.seal_seed(KNOWN, KEY, id_mean, 1), KEY, id_high)
+        assert (out["state"], out["reason"]) == ("REJECTED", "expander_mismatch")
+
+    def test_same_force_same_id(self):
+        """Two ends that build the force separately still match."""
+        a, b = (si.expander_id(ThreeSatelliteExpander(
+            extra_acceleration=self._drag(5.2148e-13)), **KW) for _ in range(2))
+        assert a == b
+
+    @pytest.mark.parametrize("name", [None, "", "  ", 7])
+    def test_force_without_a_name_has_no_identity(self, name):
+        force = self._drag(5.2148e-13, named=False)
+        if name is not None:
+            force.force_id = name
+        with pytest.raises(ValueError, match="force_id"):
+            si.expander_id(ThreeSatelliteExpander(extra_acceleration=force), **KW)
+
+    def test_named_test_force_keeps_its_old_identity(self):
+        """Pinned from main 113288c, where the name sat in __qualname__."""
+        e = ThreeSatelliteExpander(
+            orbit_layout="inside", extra_acceleration=si.constant_along_track(1e-8))
+        assert si.expander_id(e, **KW) == CONSTANT_FORCE_ID
+
     def test_digest_survives_tolerance_noise(self):
         """Same integrator, tighter tolerance: values move ~1e-9 rad/s."""
         e1 = ThreeSatelliteExpander()
@@ -307,4 +349,5 @@ class TestRecoveryStatus:
 
 
 GOLDEN_EXPANDER_ID = "393144351bdb1709"
+CONSTANT_FORCE_ID = "a370158490da3ff3"
 GOLDEN_DIGEST = "44ded2d91c6ee9abe1aa6b606ec7ce41a7e7f5f551689b335baf6d77e36bc96d"
