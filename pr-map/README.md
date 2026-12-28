@@ -1,6 +1,6 @@
 # orbital-phycom: what holds up the open pull requests
 
-Read 2026-12-28 22:30 UTC. **Out of date as soon as anything merges.**
+Read 2026-12-28 22:41 UTC. **Out of date as soon as anything merges.**
 
 To rerun it, in the folder that holds `pr_map.py` and `holds.jsonl` ([one copy, in JinnZ2/JinnZ2](https://github.com/JinnZ2/JinnZ2/tree/main/pr-map)):
 
@@ -17,8 +17,7 @@ All repos on one page: [ALL.md](https://github.com/JinnZ2/JinnZ2/blob/main/pr-ma
 3 OPEN
 
 WAITING ON, HERE OR UP THE CHAIN
-REVIEW    ████████████   2
-MERGE     ██████         1
+REVIEW    ████████████   3
 ```
 
 ## The narrow points
@@ -43,6 +42,6 @@ Knowledge and gap holds point at the [gap map](https://github.com/JinnZ2/JinnZ2/
 
 | PR | What it is | Held by | Lacks | From | GitHub shows | Basis |
 |---|---|---|---|---|---|---|
-| [6](https://github.com/JinnZ2/orbital-phycom/pull/6) | clone and push note | · | MERGE: nothing missing; the fix is in, checks green | whoever holds the merge gates | checks green | DERIVED, evidence sort 2026-12-28 |
+| [6](https://github.com/JinnZ2/orbital-phycom/pull/6) | clone and push note | · | REVIEW: the same look as accountability 101 (WO-MISSING1228 M7) | Kimi and Grok | checks green | OBSERVED, OWED.md |
 | [20](https://github.com/JinnZ2/orbital-phycom/pull/20) | orbit forces test | · | REVIEW: one look covers 20 and 21 (WO-ORBITS1) | Kimi | checks green | OBSERVED, OWED.md |
 | [21](https://github.com/JinnZ2/orbital-phycom/pull/21) | orbit layout | · | REVIEW: one look covers 20 and 21 (WO-ORBITS1) | Kimi | checks green | OBSERVED, OWED.md |
