@@ -45,7 +45,7 @@ Bits per seed, lower bound, same 15-minute window, 2,000 trials per row (`experi
 * top of the 256-pattern list, so the true figure can be higher
 ```
 
-- **The move itself costs 2 to 2.5 bits per seed.** The middle column shows it: same noise, only the orbits change.
+- **The move itself costs 2.3 and 2.5 bits per seed at 3 pushes.** The middle column shows it: same noise, only the orbits change. At 6 pushes it shows 1.8, which is a floor: the inside figure is at the top of its list.
 - **The noise moved too, and that more than pays it back.** The owner's yes, 2026-12-26: "Add both", to noise height and signal loss with distance.
 
 ## The noise, both halves
@@ -97,9 +97,11 @@ The same thing works in our favor for forces the receiver leaves out:
 ```
 largest phase-rate error after 15 min, rad/s     inside    outside
 sunlight pressure only                           0.017     0.0003
-plus drag at mean 500 km density                 0.45      0.006
+plus drag at mean 500 km density                 0.45      0.0055
 plus drag at high 500 km density                 2.7       0.03
 ```
+
+Sunlight here pushes along +x, so the Sun sits on the -x side. The air is held still. Air that turns with the Earth would lower the two drag rows by about 3 percent inside and 6 percent outside.
 
 ## Air at the new height
 
