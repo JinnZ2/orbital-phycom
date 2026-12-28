@@ -13,4 +13,5 @@ __all__ = [
     "SeedRecoverer",
     "DetectionAnalyzer",
     "EnhancedRecoverer",
+    "seed_integrity",
 ]

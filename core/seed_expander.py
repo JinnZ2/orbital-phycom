@@ -19,10 +19,22 @@ class ThreeSatelliteExpander:
     
     Seeds expand into orbital evolution via physics.
     Compression ratio: ~7000× for daily schedules.
+
+    The integrator settings are class constants so that they can be named
+    in an expander identity (core.seed_integrity.expander_id). Sender and
+    receiver must agree on every one of them, not only on the seed.
     """
-    
+
+    EXPANDER_NAME = "ThreeSatelliteExpander"
+    EXPANDER_VERSION = 1
+    INTEGRATOR = "DOP853"
+    RTOL = 1e-9
+    ATOL = 1e-12
+    MAX_STEP = 10.0       # seconds
+    SAMPLE_DT = 10.0      # seconds between output samples
+
     def __init__(self, harmonics=(2, 3, 5), altitude_ref=ALTITUDE_REF,
-                 include_j2=True):
+                 include_j2=True, extra_acceleration=None):
         """
         Initialize three-satellite system.
 
@@ -30,7 +42,13 @@ class ThreeSatelliteExpander:
             harmonics: Tuple of prime harmonic numbers (e.g., (2, 3, 5))
             altitude_ref: Reference altitude in meters
             include_j2: Enable J2 oblateness perturbation
+            extra_acceleration: Optional callable (r_vec, v_vec) -> acceleration
+                vector (m/s^2) added to every satellite. Use it to model a
+                force the shared model leaves out (drag, SRP) when measuring
+                drift. It is part of the expander identity.
         """
+        self.altitude_ref = altitude_ref
+        self.extra_acceleration = extra_acceleration
         self.mu = MU_EARTH
         self.R_earth = R_EARTH
         self.lambda_m = LAMBDA_RF
@@ -236,6 +254,7 @@ class ThreeSatelliteExpander:
             y0 = np.concatenate(states)
             
             include_j2 = self.include_j2
+            extra_acceleration = self.extra_acceleration
 
             def dynamics(t, y):
                 """Three-satellite orbital dynamics with optional J2."""
@@ -253,6 +272,8 @@ class ThreeSatelliteExpander:
                             acc[0] += factor * r[0] * (5 * zr2 - 1)
                             acc[1] += factor * r[1] * (5 * zr2 - 1)
                             acc[2] += factor * r[2] * (5 * zr2 - 3)
+                        if extra_acceleration is not None:
+                            acc = acc + extra_acceleration(r, y[i*6+3 : i*6+6])
                     else:
                         acc = np.zeros(3)
                     accelerations.append(acc)
@@ -264,18 +285,18 @@ class ThreeSatelliteExpander:
 
                 return np.array(result)
             
-            # Sample during this period (10 Hz)
-            t_eval = np.linspace(0, duration, int(duration/10) + 1)
-            
+            # Sample every SAMPLE_DT seconds during this period
+            t_eval = np.linspace(0, duration, int(duration / self.SAMPLE_DT) + 1)
+
             sol = solve_ivp(
                 dynamics,
                 [0, duration],
                 y0,
                 t_eval=t_eval,
-                rtol=1e-9,
-                atol=1e-12,
-                method='DOP853',
-                max_step=10.0
+                rtol=self.RTOL,
+                atol=self.ATOL,
+                method=self.INTEGRATOR,
+                max_step=self.MAX_STEP
             )
             
             # Extract phase rates at each sample

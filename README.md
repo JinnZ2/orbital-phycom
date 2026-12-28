@@ -1,6 +1,107 @@
+> Read first: [READING_PROTOCOL.md](READING_PROTOCOL.md) (how to read this repo).
+> Map, not prescription. Errors are data. Check it. Built for the need, revisable.
+
 # Orbital PHYCOM: Physics-Based Communications via Orbital Deviation
 
 Ultra-low-bandwidth, stealth orbital communications using geometric seed expansion and orbital mechanics as the decompression algorithm.
+
+## Where this stands (checked 2026-12-16)
+
+This is an idea under exploration, not a working system. The code runs and its tests pass; several claims further down this page are untested, and some are contradicted by the code itself. The [claim table](#claim-table) marks each one. Original wording is kept below; where it does not hold, it is marked, not deleted (errors are data).
+
+What the code shows today (details in [core/Fixes.md](core/Fixes.md), items 7 to 9):
+
+- ~~**A maneuver can be detected; the seed cannot yet be decoded.**~~ *Corrected later on 2026-12-16 by the codebook test:* **a seed can be decoded as a codebook pattern, not as 15 fine values.** The matched filter reaches about 12.5 dB SNR at the default settings. Continuous seed recovery at those settings does no better than a random guess (net RMSE 0.293 against 0.315 for a guess, 6 of 6 trials marked UNVERIFIED). A codebook of well-separated patterns over the 9 identifiable values decodes about 5.4 bits per seed at the same settings, 6.9 at 2 mm/s and 9.0 at 2 mm/s over 6 steps ([experiments/net9_codebook_RESULTS.md](experiments/net9_codebook_RESULTS.md)).
+- **Only 9 of the 15 seed values reach the orbit.** The six thrust directions per satellite are summed into one impulse, so each satellite carries three numbers, not five. Different seeds can produce identical orbits.
+- **Integrity and identity exist now.** Seeds have one checked domain, an HMAC-SHA256 tag and sequence number, an expander identity hash, a recovery margin with a VERIFIED/UNVERIFIED status, and a re-seed time from measured drift (`core/seed_integrity.py`, PR 16).
+
+## Pathfinder
+
+Open areas to explore and research. Each line says what is open, what is known, and a first experiment. Nothing here is settled; take any of it up.
+
+```
+P1  ENCODING OVER WHAT THE ORBIT CARRIES
+    open:   how many bits one seed can really carry
+    known:  9 identifiable values per seed (net along-track, radial, cross-track per satellite)
+    measured (codebook over the 9, Fano lower bound): 5.4 bits per seed at default settings,
+            6.9 at 2 mm/s, 9.0 at 2 mm/s over 6 steps (experiments/net9_codebook_RESULTS.md)
+    try next: a decoder whitened for the coloured noise; codebook designs beyond greedy picking
+
+P2  AN OPERATING POINT WHERE DECODING WORKS
+    open:   which delta-V, symbol count and observation window let recovery beat a guess
+    known:  default (1 mm/s scale, 3 symbols, 300 s) does not for continuous recovery; detection
+            does; a codebook does (P1)
+    try:    sweep with simulations/06_oph_recovery_benchmark.py; report net RMSE against the
+            random-guess baseline and the VERIFIED rate, per point
+
+P3  DETECT VERSUS DECODE
+    open:   why 12.5 dB of detection SNR leaves the seed unrecoverable
+    known:  the best and rival fits reach the same residual cost to three decimals
+    answered in part: continuous fits reach lower cost than the true seed (they fit the noise);
+            well-separated patterns stay decodable, so the loss is per-value precision, not the
+            channel
+    try:    information per symbol from the Fisher matrix of the 9 net values
+
+P4  SAME SEED, SAME ORBIT, EVERYWHERE
+    open:   agreement across hardware and libraries
+    known:  pinned identity and expansion digest agree on Python 3.10 to 3.x in CI
+    try:    run tests/test_seed_integrity.py on an ARM phone, another BLAS, a flight-like target
+
+P5  FORCES THE MODEL LEAVES OUT
+    open:   real drift and real re-seed intervals
+    known:  the exponential atmosphere gives ~3e-26 kg/m^3 at 500 km (real air is ~1e-13 to
+            1e-12); a solar radiation pressure constant is defined but no expander uses it
+    try:    a measured atmosphere and SRP as extra_acceleration; estimate_reseed_interval()
+
+P6  WHAT IS ACTUALLY OBSERVED
+    open:   the observable channel
+    known:  phase rates assume RF links between satellites (CLAUDE.md known issue 3), while the
+            stealth claims say no RF signature
+    try:    repeat recovery with angle-only or optical tracking noise
+
+P7  ONE-WAY LINKS
+    open:   what a receiver with no uplink does with an UNVERIFIED seed
+    known:  every failure path routes to UNVERIFIED plus a request back (Indus, break n)
+    try:    a bounded, visibly flagged provisional state improved by more observation time
+
+P8  THE COMPRESSION CLAIM
+    open:   what a "full schedule" is and how many bits it takes
+    known:  the 1,000,000 bits/day baseline and 6,944x have no source or code behind them;
+            an authenticated packet is 296 bits (120 seed + 112 header + 64 tag)
+    try:    define the schedule, count its bits, recompute the ratio
+
+P9  ERROR CORRECTION FROM HARMONICS
+    open:   whether 2:3:5 periods give any redundancy
+    known:  no error-correction code exists in the repo
+    try:    drop one channel and measure recovery with the other two
+```
+
+## Claim table
+
+```
+claim on this page                                   status            evidence (2026-12-16)
+120-bit message into a 15-value seed                 CONTRADICTED      9 identifiable values; at 8 bits each, at most 72;
+                                                                       measured 5.4 to 9.0 bits per seed by codebook
+40-bit seed (elsewhere on this page)                 INCONSISTENT      the page gives both 120 and 40 bits
+observations -> recovered seed ("reversible")        PARTLY            continuous recovery = guess at default settings
+                                                     (corrected        (Fixes.md 8); a codebook pattern is recovered with
+                                                     2026-12-16)       5% error at 64 patterns (Fixes.md 10)
+144 bits/day, 6,944x compression                     UNTESTED          no source for the baseline; packet with MAC is 296 bits
+physics (gravity, SRP, drag) as decompressor         PARTLY            gravity + J2 modeled; SRP unused; drag ~0 at orbit
+min detectable dV 0.5 mm/s                           NOT REPRODUCED    code's own estimate: 1.18 mm/s for Pd > 0.9 at
+                                                                       Pfa 1e-4 (core/detection.py quick test)
+matched filter SNR 4x vs threshold detection         UNTESTED          no comparison in the code
+survives solar storms (10x noise, 12% error)         UNTESTED          no storm test in the code
+natural error correction / self-healing              NOT IMPLEMENTED   no error-correction code (P9)
+three independent channels                           UNTESTED          channels AB, BC, AC share satellites
+no RF signature / detectable only by partners        INCONSISTENT      the observable assumed is RF phase rate (P6)
+raw 0.011 bps, effective 0.117 bps, 0.05 g/symbol    UNTESTED          not computed by any code found
+theory validated / simulations complete              NOT SUPPORTED     see this table
+simulations/07_complete_protocol_demo.py             FILE MISSING      simulations stop at 06
+docs/PROTOCOL_SPEC.md                                FILE MISSING      docs/ holds QUICKSTART.md only
+```
+
+---
 
 ## Core Concept
 
@@ -10,7 +111,7 @@ Ultra-low-bandwidth, stealth orbital communications using geometric seed expansi
 
 ### How It Works
 
-1. **Encode** 120-bit message into 15-value seed
+1. **Encode** 120-bit message into 15-value seed *(claim table: at most 9 values are recoverable)*
 2. **Transmit** seed via tiny orbital maneuvers (0.5-2.0 mm/s ΔV)
 3. **Expand** seed using shared orbital physics (Kepler + perturbations)
 4. **Extract** 24-hour schedule (communication windows, maneuvers, routing)
@@ -19,7 +120,7 @@ Ultra-low-bandwidth, stealth orbital communications using geometric seed expansi
 
 - **Naive transmission**: ~1,000,000 bits/day for full schedule
 - **PHYCOM**: 144 bits/day (seed + header + CRC)
-- **Compression**: 6,944× via physics-based expansion
+- **Compression**: 6,944× via physics-based expansion *(claim table: untested)*
 
 ---
 
@@ -118,7 +219,8 @@ If you use this work, please cite:
 And reference the foundational geometric intelligence framework:
 [github.com/JinnZ2/geometric-intelligence-core]
 License
-MIT - Use freely, modify freely, share freely.
+CC0 1.0 Universal - Use freely, modify freely, share freely.
+License: CC0 1.0 Universal since 2026-12-16 (owner decision; this supersedes the held draft PR #8). Copies obtained earlier keep MIT; see LICENSE_HISTORY.md.
 Contributing
 Open issues for:
 	•	Extended constellation sizes (5+)
@@ -126,9 +228,9 @@ Open issues for:
 	•	Hardware implementations
 	•	Protocol optimizations
 Status
-	•	✅ Theory validated
-	•	✅ Simulations complete
-	•	✅ Protocol designed
+	•	~~✅ Theory validated~~ not supported as of 2026-12-16 (claim table)
+	•	~~✅ Simulations complete~~ simulations run; continuous decoding does not work at default settings; codebook decoding does, about 5 bits per seed (Pathfinder P1, P2)
+	•	✅ Protocol designed: seed packet with domain check, MAC and sequence number exists (core/seed_integrity.py)
 	•	🚧 Hardware specs in progress
 	•	🚧 Real-world testing pending
 
@@ -249,3 +351,10 @@ Related work:
 	•	Resilience Hydrology
 
 Warning: This is research code. Not flight-qualified. Use at your own risk.
+
+
+<!-- independent-audit-project-v0.1 -->
+## Independent audit project
+
+Note 2026-12-01: This repository is linked to the [Independent Code Audit, Anchor Resilience and Historical Precedence Protocol v0.1](https://github.com/JinnZ2/JinnZ2/blob/main/AUDIT_PROTOCOL.md) — **PROPOSED**. See the [oldest-first progress list](https://github.com/JinnZ2/JinnZ2/blob/main/audit/REPOSITORY_STATUS.md) and [this repository’s current state](audit/PROJECT_STATUS.json). Publication is not audit completion or independent verification; original artifacts and registered baseline history remain intact.
+<!-- /independent-audit-project-v0.1 -->
