@@ -58,3 +58,6 @@ Thumbs.db
 # But keep example outputs
 !docs/examples/*.png
 !analysis/plots/*.png
+
+# SPICE kernels for experiments/orbit_tides_ephemeris.py (downloaded on demand)
+experiments/data/
