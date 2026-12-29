@@ -14,6 +14,7 @@ import numpy as np
 from scipy.optimize import minimize
 from .seed_expander import ThreeSatelliteExpander
 from .noise_model import PhaseRateNoiseModel
+from .orbit_layout import noise_altitude
 from .seed_integrity import project_to_domain, sample_domain
 
 
@@ -28,7 +29,8 @@ class SeedRecoverer:
     """
 
     def __init__(self, harmonics=(2, 3, 5), include_j2=True,
-                 steps=5, delta_v_scale=0.001, symbol_period=300.0):
+                 steps=5, delta_v_scale=0.001, symbol_period=300.0,
+                 orbit_layout=None):
         """
         Initialize recovery engine.
 
@@ -38,9 +40,12 @@ class SeedRecoverer:
             steps: Number of maneuver steps to simulate
             delta_v_scale: ΔV scale for forward model (m/s)
             symbol_period: Symbol period in seconds
+            orbit_layout: 'outside' (default) or 'inside'; see
+                core/orbit_layout.py. Must match the sender's.
         """
         self.expander = ThreeSatelliteExpander(
-            harmonics=harmonics, include_j2=include_j2
+            harmonics=harmonics, include_j2=include_j2,
+            orbit_layout=orbit_layout
         )
         self.steps = steps
         self.delta_v_scale = delta_v_scale
@@ -80,7 +85,8 @@ class SeedRecoverer:
             truth: Clean phase-rate array (N x 3)
         """
         if noise_model is None:
-            noise_model = PhaseRateNoiseModel()
+            noise_model = PhaseRateNoiseModel(altitude=noise_altitude(
+                self.expander.harmonics, orbit_layout=self.expander.orbit_layout))
 
         times, truth = self.forward_model(seed)
         n_samples = len(times)

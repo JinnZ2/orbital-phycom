@@ -12,6 +12,7 @@ from .physics_constants import (
     J2_EARTH, R_EARTH_EQUATORIAL, P_SOLAR,
     SAT_MASS_DEFAULT, SAT_AREA_DEFAULT, SAT_CR_DEFAULT
 )
+from .orbit_layout import noise_altitude
 
 
 class PhaseRateNoiseModel:
@@ -26,22 +27,31 @@ class PhaseRateNoiseModel:
         5. Quantization noise (ADC resolution)
     """
 
-    def __init__(self, lambda_rf=LAMBDA_RF, altitude=ALTITUDE_REF,
+    def __init__(self, lambda_rf=LAMBDA_RF, altitude=None,
                  receiver_bandwidth=1.0, carrier_snr_db=30.0,
                  clock_allan_dev=1e-11, iono_strength=1e-9,
-                 sample_rate=1.0):
+                 sample_rate=1.0, link_range=None, orbit_layout=None):
         """
         Initialize noise model.
 
         Args:
             lambda_rf: RF wavelength in meters
-            altitude: Orbital altitude in meters
+            altitude: Orbital altitude in meters. None takes it from the
+                orbit layout: the lowest satellite outside, 500 km inside
+                (core.orbit_layout.noise_altitude)
             receiver_bandwidth: Receiver bandwidth in Hz
-            carrier_snr_db: Carrier signal-to-noise ratio in dB
+            carrier_snr_db: Carrier signal-to-noise ratio in dB at the
+                reference range, 6,871 km (the typical range at 500 km)
             clock_allan_dev: Allan deviation of oscillator at 1s
             iono_strength: Ionospheric phase rate noise amplitude (rad/s)
             sample_rate: Sample rate in Hz
+            link_range: Distance between satellites in meters. None uses the
+                typical range at this altitude
+            orbit_layout: 'outside', 'inside' or None; used only when
+                altitude is None
         """
+        if altitude is None:
+            altitude = noise_altitude(orbit_layout=orbit_layout)
         self.lambda_rf = lambda_rf
         self.altitude = altitude
         self.bandwidth = receiver_bandwidth
@@ -51,11 +61,16 @@ class PhaseRateNoiseModel:
         self.sample_rate = sample_rate
 
         # Derived parameters
-        self.range_typical = self._typical_range()
+        self.range_typical = self._typical_range(self.altitude)
+        self.link_range = self.range_typical if link_range is None else link_range
+        # Signal power falls with range squared, so amplitude noise grows in
+        # step with range. Exactly 1 at 500 km, where the SNR is stated.
+        self.range_factor = self.link_range / self._typical_range(ALTITUDE_REF)
 
-    def _typical_range(self):
+    @staticmethod
+    def _typical_range(altitude):
         """Estimate typical inter-satellite range for link budget."""
-        a = R_EARTH + self.altitude
+        a = R_EARTH + altitude
         return 2 * a * np.sin(np.pi / 6)  # ~60 deg separation
 
     def thermal_noise_std(self):
@@ -67,6 +82,8 @@ class PhaseRateNoiseModel:
 
         For range-rate: sigma_rdot = lambda / (2*pi) * sigma_dphi
         Simplified: sigma_dphi ~ (2*pi/lambda) * (c / (4*pi*f*SNR)) * sqrt(B)
+        Times link_range / reference range: received power falls with range
+        squared, and sigma goes as 1 / sqrt(SNR).
 
         Returns:
             Standard deviation in rad/s
@@ -74,7 +91,7 @@ class PhaseRateNoiseModel:
         sigma_range_rate = C / (4 * np.pi * (C / self.lambda_rf) *
                                 np.sqrt(self.carrier_snr))
         sigma_phase_rate = (2 * np.pi / self.lambda_rf) * sigma_range_rate
-        return sigma_phase_rate * np.sqrt(self.bandwidth)
+        return sigma_phase_rate * np.sqrt(self.bandwidth) * self.range_factor
 
     def clock_noise_std(self, tau):
         """

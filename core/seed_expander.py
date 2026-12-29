@@ -11,11 +11,12 @@ from .physics_constants import (
     MU_EARTH, R_EARTH, ALTITUDE_REF, LAMBDA_RF,
     J2_EARTH, R_EARTH_EQUATORIAL
 )
+from .orbit_layout import harmonic_orbits, resolve_orbit_layout
 
 
 class ThreeSatelliteExpander:
     """
-    Three-satellite constellation with prime harmonic periods.
+    Three-satellite constellation with prime harmonic periods (2:3:5).
     
     Seeds expand into orbital evolution via physics.
     Compression ratio: ~7000× for daily schedules.
@@ -34,7 +35,7 @@ class ThreeSatelliteExpander:
     SAMPLE_DT = 10.0      # seconds between output samples
 
     def __init__(self, harmonics=(2, 3, 5), altitude_ref=ALTITUDE_REF,
-                 include_j2=True, extra_acceleration=None):
+                 include_j2=True, extra_acceleration=None, orbit_layout=None):
         """
         Initialize three-satellite system.
 
@@ -45,8 +46,14 @@ class ThreeSatelliteExpander:
             extra_acceleration: Optional callable (r_vec, v_vec) -> acceleration
                 vector (m/s^2) added to every satellite. Use it to model a
                 force the shared model leaves out (drag, SRP) when measuring
-                drift. It is part of the expander identity.
+                drift. It is part of the expander identity, so it must carry a
+                force_id naming its parameters before a packet is sealed or
+                opened (core.seed_integrity.force_name).
+            orbit_layout: 'outside' (default; periods T0 * h, all satellites
+                above ground) or 'inside' (legacy; periods T0 / h, below
+                ground). See core/orbit_layout.py and docs/ORBIT_LAYOUT.md.
         """
+        self.orbit_layout = resolve_orbit_layout(orbit_layout)
         self.altitude_ref = altitude_ref
         self.extra_acceleration = extra_acceleration
         self.mu = MU_EARTH
@@ -58,11 +65,9 @@ class ThreeSatelliteExpander:
         self.harmonics = harmonics
         
         # Calculate orbital parameters
-        a0 = R_EARTH + altitude_ref
-        T0 = 2 * np.pi * np.sqrt(a0**3 / self.mu)
-        
-        self.periods = [T0 / h for h in self.harmonics]
-        self.semi_major = [a0 * h**(-2/3) for h in self.harmonics]
+        self.periods, self.semi_major = harmonic_orbits(
+            self.harmonics, altitude_ref, self.orbit_layout
+        )
         self.velocities = [np.sqrt(self.mu / a) for a in self.semi_major]
         
         # 6 orbital directions in VNB frame

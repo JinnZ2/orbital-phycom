@@ -13,6 +13,7 @@ import numpy as np
 from scipy.stats import norm, chi2
 from .seed_expander import ThreeSatelliteExpander
 from .noise_model import PhaseRateNoiseModel
+from .orbit_layout import noise_altitude
 
 
 class DetectionAnalyzer:
@@ -24,18 +25,23 @@ class DetectionAnalyzer:
     as functions of ΔV magnitude and SNR.
     """
 
-    def __init__(self, harmonics=(2, 3, 5), include_j2=True):
+    def __init__(self, harmonics=(2, 3, 5), include_j2=True,
+                 orbit_layout=None):
         """
         Initialize detection analyzer.
 
         Args:
             harmonics: Constellation harmonics
             include_j2: Use J2 in propagation
+            orbit_layout: 'outside' (default) or 'inside'; see
+                core/orbit_layout.py
         """
         self.expander = ThreeSatelliteExpander(
-            harmonics=harmonics, include_j2=include_j2
+            harmonics=harmonics, include_j2=include_j2,
+            orbit_layout=orbit_layout
         )
-        self.noise_model = PhaseRateNoiseModel()
+        self.noise_model = PhaseRateNoiseModel(altitude=noise_altitude(
+            harmonics, orbit_layout=self.expander.orbit_layout))
 
     def compute_signal_energy(self, seed, baseline_seed=None,
                               steps=5, delta_v_scale=0.001,

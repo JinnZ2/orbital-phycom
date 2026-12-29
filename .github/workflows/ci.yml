@@ -30,6 +30,11 @@ jobs:
       - name: Run tests
         run: pytest --tb=short -q
 
+      - name: Run tests on the legacy inside orbits
+        env:
+          PHYCOM_ORBIT_LAYOUT: inside
+        run: pytest --tb=short -q
+
       - name: Run module quick_tests
         run: |
           python -m core.orbital_dynamics

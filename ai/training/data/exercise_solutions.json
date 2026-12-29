@@ -1,6 +1,7 @@
 {
   "schema_version": "1.0",
   "description": "Reference solutions for training exercises in ../exercises.json",
+  "orbit_layout": "inside",
   "solutions": {
     "ex01_seed_expansion_basics": {
       "question": "Does a 0.01 perturbation to seed[0] produce measurable output change?",

@@ -33,6 +33,7 @@ from scipy.stats import qmc
 from .physics_constants import (
     MU_EARTH, J2_EARTH, R_EARTH, R_EARTH_EQUATORIAL, LAMBDA_RF
 )
+from .orbit_layout import INSIDE
 
 
 # ---------------------------------------------------------------------------
@@ -174,6 +175,38 @@ def net_components(seed):
 # OPH-1  Expander identity and expansion fingerprint
 # ---------------------------------------------------------------------------
 
+def force_name(extra):
+    """
+    The name an extra force goes by in the expander identity (OPH-1).
+
+    The identity cannot see inside a force. Two functions made by one factory
+    share a __qualname__ whatever numbers they were made with, and a repr can
+    carry a memory address, so neither tells forces apart. A force therefore
+    names itself in an attribute, parameters included:
+
+        force.force_id = f"drag(rho={rho!r})"
+
+    The name is the caller's word. Two different forces given one name still
+    share an identity; expansions_agree() on both ends is the direct check.
+
+    Returns:
+        None for no force, else the force_id string.
+
+    Raises:
+        ValueError when a force carries no force_id.
+    """
+    if extra is None:
+        return None
+    name = getattr(extra, "force_id", None)
+    if not isinstance(name, str) or not name.strip():
+        raise ValueError(
+            "extra_acceleration has no force_id, so this expander has no safe "
+            "identity: set force.force_id to a string naming the force and "
+            "every parameter in it, e.g. 'drag(rho=5.2e-13)'"
+        )
+    return name
+
+
 DEFAULT_QUANTUM = 1e-3      # rad/s; see expansion_digest()
 FRAGILE_FRACTION = 1e-3     # of a quantum; see expansion_digest()
 
@@ -188,9 +221,17 @@ def expander_config(expander, steps, deltaV_scale, symbol_period):
 
     Returns:
         Dict of plain values, stable under JSON with sorted keys.
+
+    An extra force without a force_id raises ValueError; see force_name().
+
+    The orbit layout is listed only when it is not 'inside'. Every identity
+    made before core/orbit_layout.py existed was made on the inside orbits
+    without naming them, so leaving the key out there keeps those identities
+    valid and still gives the outside orbits a different one.
     """
     extra = getattr(expander, "extra_acceleration", None)
-    return {
+    layout = getattr(expander, "orbit_layout", INSIDE)
+    config = {
         "expander": getattr(expander, "EXPANDER_NAME", type(expander).__name__),
         "expander_version": getattr(expander, "EXPANDER_VERSION", 0),
         "integrator": getattr(expander, "INTEGRATOR", "unknown"),
@@ -198,11 +239,11 @@ def expander_config(expander, steps, deltaV_scale, symbol_period):
         "atol": repr(float(getattr(expander, "ATOL", float("nan")))),
         "max_step_s": repr(float(getattr(expander, "MAX_STEP", float("nan")))),
         "sample_dt_s": repr(float(getattr(expander, "SAMPLE_DT", float("nan")))),
-        "harmonics": [int(h) for h in expander.harmonics],
+        "harmonics": [int(h) if float(h).is_integer() else repr(float(h))
+                      for h in expander.harmonics],
         "altitude_ref_m": repr(float(getattr(expander, "altitude_ref", float("nan")))),
         "include_j2": bool(expander.include_j2),
-        "extra_acceleration": None if extra is None else getattr(
-            extra, "__qualname__", repr(extra)),
+        "extra_acceleration": force_name(extra),
         "mu": repr(float(MU_EARTH)),
         "j2": repr(float(J2_EARTH)),
         "r_earth": repr(float(R_EARTH)),
@@ -212,6 +253,9 @@ def expander_config(expander, steps, deltaV_scale, symbol_period):
         "deltaV_scale": repr(float(deltaV_scale)),
         "symbol_period_s": repr(float(symbol_period)),
     }
+    if layout != INSIDE:
+        config["orbit_layout"] = layout
+    return config
 
 
 def expander_id(expander, steps, deltaV_scale, symbol_period, length=16):
@@ -531,5 +575,5 @@ def constant_along_track(acceleration):
     def along_track(r_vec, v_vec):
         v = np.linalg.norm(v_vec)
         return np.zeros(3) if v == 0 else -acceleration * v_vec / v
-    along_track.__qualname__ = f"constant_along_track({acceleration!r})"
+    along_track.force_id = f"constant_along_track({acceleration!r})"
     return along_track

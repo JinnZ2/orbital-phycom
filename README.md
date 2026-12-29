@@ -15,6 +15,21 @@ What the code shows today (details in [core/Fixes.md](core/Fixes.md), items 7 to
 - **Only 9 of the 15 seed values reach the orbit.** The six thrust directions per satellite are summed into one impulse, so each satellite carries three numbers, not five. Different seeds can produce identical orbits.
 - **Integrity and identity exist now.** Seeds have one checked domain, an HMAC-SHA256 tag and sequence number, an expander identity hash, a recovery margin with a VERIFIED/UNVERIFIED status, and a re-seed time from measured drift (`core/seed_integrity.py`, PR 16).
 
+**Note 2026-12-26: the satellites moved outside the Earth.** Until this date the model's three orbits ran below ground (4,328 / 3,303 / 2,350 km from the center, against a radius of 6,371 km). They now sit at 10,907 / 14,292 / 20,091 km. Reason, cost and way back: [docs/ORBIT_LAYOUT.md](docs/ORBIT_LAYOUT.md).
+
+```
+on this page, measured on the old inside orbits      on the new outside orbits
+5.4 / 6.9 / 9.0 bits per seed                        6.3 / 7.0 / 8.0 (third is the top of a smaller list)
+12.5 dB matched filter SNR                           18.1 dB
+min detectable dV 1.18 mm/s                          0.62 mm/s
+net RMSE 0.293 vs 0.315 for a guess                  not rerun
+periods in ratio 2:3:5                               true now; before, they were 15:10:6
+
+to get an old number back:   PHYCOM_ORBIT_LAYOUT=inside python <script>
+```
+
+The gain is not from the orbits. With the old noise level the move alone lowers the bits to 3.1 / 4.4 / 6.2. The noise model now follows the satellites' height and loses signal with distance, and at that height its largest term is about six times smaller. These are model figures, not a measured link.
+
 ## Pathfinder
 
 Open areas to explore and research. Each line says what is open, what is known, and a first experiment. Nothing here is settled; take any of it up.

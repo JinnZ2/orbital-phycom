@@ -100,8 +100,13 @@ class TestIdentity:
         assert a == b and len(a) == 16
 
     def test_expander_id_golden(self):
-        """Pinned value: CI runs this on several Python versions."""
-        assert si.expander_id(ThreeSatelliteExpander(), **KW) == GOLDEN_EXPANDER_ID
+        """Pinned value: CI runs this on several Python versions.
+
+        Pinned on the inside orbits, where it was first recorded; the outside
+        pin is in test_orbit_layout.py.
+        """
+        e = ThreeSatelliteExpander(orbit_layout="inside")
+        assert si.expander_id(e, **KW) == GOLDEN_EXPANDER_ID
 
     @pytest.mark.parametrize("change", [
         lambda e: setattr(e, "RTOL", 1e-10),
@@ -120,6 +125,61 @@ class TestIdentity:
         assert si.expander_id(e, **KW) != si.expander_id(
             e, steps=3, deltaV_scale=0.001, symbol_period=100.0)
 
+    @staticmethod
+    def _drag(rho, named=True):
+        """A force from a factory: one __qualname__, any density."""
+        def extra(r_vec, v_vec):
+            return -0.022 * rho * np.linalg.norm(v_vec) * v_vec
+        if named:
+            extra.force_id = f"drag(rho={rho!r})"
+        return extra
+
+    def test_same_factory_different_force_different_id(self):
+        """Published 500 km densities, mean and high (DeepSeek, WO-ORBITS1 R6)."""
+        mean, high = (ThreeSatelliteExpander(extra_acceleration=self._drag(rho))
+                      for rho in (5.2148e-13, 3.23e-12))
+        assert (mean.extra_acceleration.__qualname__
+                == high.extra_acceleration.__qualname__)
+        assert not np.array_equal(mean.expand_seed(KNOWN, **KW)[1],
+                                  high.expand_seed(KNOWN, **KW)[1])
+        id_mean, id_high = (si.expander_id(e, **KW) for e in (mean, high))
+        assert id_mean != id_high
+        out = si.open_seed(si.seal_seed(KNOWN, KEY, id_mean, 1), KEY, id_high)
+        assert (out["state"], out["reason"]) == ("REJECTED", "expander_mismatch")
+
+    def test_same_force_same_id(self):
+        """Two ends that build the force separately still match."""
+        a, b = (si.expander_id(ThreeSatelliteExpander(
+            extra_acceleration=self._drag(5.2148e-13)), **KW) for _ in range(2))
+        assert a == b
+
+    def test_zero_force_is_refused_though_it_changes_nothing(self):
+        """The check errs toward refusing (Kimi, WO-ORBITS1 R6)."""
+        none = ThreeSatelliteExpander()
+        zero = ThreeSatelliteExpander(extra_acceleration=self._drag(0.0))
+        assert np.array_equal(none.expand_seed(KNOWN, **KW)[1],
+                              zero.expand_seed(KNOWN, **KW)[1])
+        assert si.expander_id(none, **KW) != si.expander_id(zero, **KW)
+
+    @pytest.mark.parametrize("name", [None, "", "  ", 7])
+    def test_force_without_a_name_has_no_identity(self, name):
+        force = self._drag(5.2148e-13, named=False)
+        if name is not None:
+            force.force_id = name
+        with pytest.raises(ValueError, match="force_id"):
+            si.expander_id(ThreeSatelliteExpander(extra_acceleration=force), **KW)
+
+    def test_named_test_force_keeps_its_old_identity(self):
+        """Pinned from main 113288c, where the name sat in __qualname__."""
+        e = ThreeSatelliteExpander(
+            orbit_layout="inside", extra_acceleration=si.constant_along_track(1e-8))
+        assert si.expander_id(e, **KW) == CONSTANT_FORCE_ID
+
+    def test_fractional_harmonics_are_not_rounded(self):
+        ids = [si.expander_id(ThreeSatelliteExpander(harmonics=h), **KW)
+               for h in ((2, 3, 5), (2.0, 3.0, 5.0), (2.5, 3, 5))]
+        assert ids[0] == ids[1] != ids[2]
+
     def test_digest_survives_tolerance_noise(self):
         """Same integrator, tighter tolerance: values move ~1e-9 rad/s."""
         e1 = ThreeSatelliteExpander()
@@ -133,7 +193,7 @@ class TestIdentity:
 
     def test_digest_golden(self):
         """Pinned value: a mismatch on another Python/NumPy/SciPy is data."""
-        _, p, _ = ThreeSatelliteExpander().expand_seed(KNOWN, **KW)
+        _, p, _ = ThreeSatelliteExpander(orbit_layout="inside").expand_seed(KNOWN, **KW)
         d = si.expansion_digest(p)
         assert not d["fragile"], d["boundary_margin"]
         assert d["digest"] == GOLDEN_DIGEST
@@ -233,7 +293,9 @@ class TestDrift:
         assert out["status"] == "not_measurable" and out["interval_s"] is None
 
     def test_exceeded_inside_window(self):
-        t, model, truth = self._series(1e-6)
+        # 1e-5 since 2026-12-26 (was 1e-6): on the outside orbits the same force
+        # opens a smaller gap in 900 s, and this case needs one that crosses.
+        t, model, truth = self._series(1e-5)
         out = si.estimate_reseed_interval(t, model, truth, tolerance=0.1)
         assert out["status"] == "exceeded"
         assert 0 < out["interval_s"] <= out["window_s"]
@@ -300,4 +362,5 @@ class TestRecoveryStatus:
 
 
 GOLDEN_EXPANDER_ID = "393144351bdb1709"
+CONSTANT_FORCE_ID = "a370158490da3ff3"
 GOLDEN_DIGEST = "44ded2d91c6ee9abe1aa6b606ec7ce41a7e7f5f551689b335baf6d77e36bc96d"

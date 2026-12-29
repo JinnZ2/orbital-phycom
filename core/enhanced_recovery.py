@@ -31,7 +31,8 @@ class EnhancedRecoverer:
     """
 
     def __init__(self, harmonics=(2, 3, 5), include_j2=True,
-                 steps=5, delta_v_scale=0.001, symbol_period=300.0):
+                 steps=5, delta_v_scale=0.001, symbol_period=300.0,
+                 orbit_layout=None):
         """
         Initialize enhanced recovery engine.
 
@@ -41,9 +42,12 @@ class EnhancedRecoverer:
             steps: Number of maneuver steps
             delta_v_scale: ΔV scale in m/s
             symbol_period: Symbol period in seconds
+            orbit_layout: 'outside' (default) or 'inside'; see
+                core/orbit_layout.py. Must match the sender's.
         """
         self.expander = ThreeSatelliteExpander(
-            harmonics=harmonics, include_j2=include_j2
+            harmonics=harmonics, include_j2=include_j2,
+            orbit_layout=orbit_layout
         )
         self.steps = steps
         self.delta_v_scale = delta_v_scale
