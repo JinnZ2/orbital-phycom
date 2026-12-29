@@ -1,0 +1,1295 @@
+{
+ "trials": 2000,
+ "pool": 472,
+ "epoch": "2026-06-01T00:00:00",
+ "cases": [
+  {
+   "case": "neither_end_models_them",
+   "sigma": 0.08548482193179759,
+   "max_wave_mismatch_sigma": 0.0,
+   "best": {
+    "M": 128,
+    "symbol_error_rate": 0.057,
+    "trials": 2000,
+    "bits_lower_bound": 6.286225883915906
+   },
+   "rows": [
+    {
+     "M": 2,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 1.0
+    },
+    {
+     "M": 4,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 2.0
+    },
+    {
+     "M": 8,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 3.0
+    },
+    {
+     "M": 16,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 4.0
+    },
+    {
+     "M": 32,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 5.0
+    },
+    {
+     "M": 64,
+     "symbol_error_rate": 0.0035,
+     "trials": 2000,
+     "bits_lower_bound": 5.945484431689986
+    },
+    {
+     "M": 128,
+     "symbol_error_rate": 0.057,
+     "trials": 2000,
+     "bits_lower_bound": 6.286225883915906
+    },
+    {
+     "M": 256,
+     "symbol_error_rate": 0.353,
+     "trials": 2000,
+     "bits_lower_bound": 4.241274426480615
+    }
+   ]
+  },
+  {
+   "case": "both_share_the_ephemeris",
+   "sigma": 0.08548482193179759,
+   "max_wave_mismatch_sigma": 0.0,
+   "best": {
+    "M": 128,
+    "symbol_error_rate": 0.057,
+    "trials": 2000,
+    "bits_lower_bound": 6.286225883915906
+   },
+   "rows": [
+    {
+     "M": 2,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 1.0
+    },
+    {
+     "M": 4,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 2.0
+    },
+    {
+     "M": 8,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 3.0
+    },
+    {
+     "M": 16,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 4.0
+    },
+    {
+     "M": 32,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 5.0
+    },
+    {
+     "M": 64,
+     "symbol_error_rate": 0.0035,
+     "trials": 2000,
+     "bits_lower_bound": 5.945484431689986
+    },
+    {
+     "M": 128,
+     "symbol_error_rate": 0.057,
+     "trials": 2000,
+     "bits_lower_bound": 6.286225883915906
+    },
+    {
+     "M": 256,
+     "symbol_error_rate": 0.3535,
+     "trials": 2000,
+     "bits_lower_bound": 4.236840990425759
+    }
+   ]
+  },
+  {
+   "case": "receiver_ignores_them",
+   "sigma": 0.08548482193179759,
+   "max_wave_mismatch_sigma": 0.6272213095015284,
+   "best": {
+    "M": 32,
+    "symbol_error_rate": 0.017,
+    "trials": 2000,
+    "bits_lower_bound": 4.791531043395382
+   },
+   "rows": [
+    {
+     "M": 2,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 1.0
+    },
+    {
+     "M": 4,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 2.0
+    },
+    {
+     "M": 8,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 3.0
+    },
+    {
+     "M": 16,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 4.0
+    },
+    {
+     "M": 32,
+     "symbol_error_rate": 0.017,
+     "trials": 2000,
+     "bits_lower_bound": 4.791531043395382
+    },
+    {
+     "M": 64,
+     "symbol_error_rate": 0.3305,
+     "trials": 2000,
+     "bits_lower_bound": 3.109072580394108
+    },
+    {
+     "M": 128,
+     "symbol_error_rate": 0.7025,
+     "trials": 2000,
+     "bits_lower_bound": 1.2122355923071426
+    },
+    {
+     "M": 256,
+     "symbol_error_rate": 0.842,
+     "trials": 2000,
+     "bits_lower_bound": 0.6392510279366421
+    }
+   ]
+  },
+  {
+   "case": "receiver_epoch_off_by_1h",
+   "sigma": 0.08548482193179759,
+   "max_wave_mismatch_sigma": 0.003485600951244551,
+   "best": {
+    "M": 128,
+    "symbol_error_rate": 0.055,
+    "trials": 2000,
+    "bits_lower_bound": 6.308353982366771
+   },
+   "rows": [
+    {
+     "M": 2,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 1.0
+    },
+    {
+     "M": 4,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 2.0
+    },
+    {
+     "M": 8,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 3.0
+    },
+    {
+     "M": 16,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 4.0
+    },
+    {
+     "M": 32,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 5.0
+    },
+    {
+     "M": 64,
+     "symbol_error_rate": 0.004,
+     "trials": 2000,
+     "bits_lower_bound": 5.938468519983722
+    },
+    {
+     "M": 128,
+     "symbol_error_rate": 0.055,
+     "trials": 2000,
+     "bits_lower_bound": 6.308353982366771
+    },
+    {
+     "M": 256,
+     "symbol_error_rate": 0.353,
+     "trials": 2000,
+     "bits_lower_bound": 4.241274426480615
+    }
+   ]
+  },
+  {
+   "case": "receiver_on_de421",
+   "sigma": 0.08548482193179759,
+   "max_wave_mismatch_sigma": 9.192315133542046e-09,
+   "best": {
+    "M": 128,
+    "symbol_error_rate": 0.057,
+    "trials": 2000,
+    "bits_lower_bound": 6.286225883915906
+   },
+   "rows": [
+    {
+     "M": 2,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 1.0
+    },
+    {
+     "M": 4,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 2.0
+    },
+    {
+     "M": 8,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 3.0
+    },
+    {
+     "M": 16,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 4.0
+    },
+    {
+     "M": 32,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 5.0
+    },
+    {
+     "M": 64,
+     "symbol_error_rate": 0.0035,
+     "trials": 2000,
+     "bits_lower_bound": 5.945484431689986
+    },
+    {
+     "M": 128,
+     "symbol_error_rate": 0.057,
+     "trials": 2000,
+     "bits_lower_bound": 6.286225883915906
+    },
+    {
+     "M": 256,
+     "symbol_error_rate": 0.3535,
+     "trials": 2000,
+     "bits_lower_bound": 4.236840990425759
+    }
+   ]
+  }
+ ],
+ "ignore_by_epoch": [
+  {
+   "epoch_jd": 2461041.5,
+   "sigma": 0.08548482193179759,
+   "max_wave_mismatch_sigma": 0.7769561938039854,
+   "best": {
+    "M": 32,
+    "symbol_error_rate": 0.054,
+    "trials": 2000,
+    "bits_lower_bound": 4.429321808872917
+   },
+   "rows": [
+    {
+     "M": 2,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 1.0
+    },
+    {
+     "M": 4,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 2.0
+    },
+    {
+     "M": 8,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 3.0
+    },
+    {
+     "M": 16,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 4.0
+    },
+    {
+     "M": 32,
+     "symbol_error_rate": 0.054,
+     "trials": 2000,
+     "bits_lower_bound": 4.429321808872917
+    },
+    {
+     "M": 64,
+     "symbol_error_rate": 0.52,
+     "trials": 2000,
+     "bits_lower_bound": 1.8929689037848418
+    },
+    {
+     "M": 128,
+     "symbol_error_rate": 0.781,
+     "trials": 2000,
+     "bits_lower_bound": 0.7834999355103935
+    },
+    {
+     "M": 256,
+     "symbol_error_rate": 0.8835,
+     "trials": 2000,
+     "bits_lower_bound": 0.4177729074666896
+    }
+   ]
+  },
+  {
+   "epoch_jd": 2461064.5,
+   "sigma": 0.08548482193179759,
+   "max_wave_mismatch_sigma": 1.2795219647180434,
+   "best": {
+    "M": 16,
+    "symbol_error_rate": 0.0285,
+    "trials": 2000,
+    "bits_lower_bound": 3.701840884062928
+   },
+   "rows": [
+    {
+     "M": 2,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 1.0
+    },
+    {
+     "M": 4,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 2.0
+    },
+    {
+     "M": 8,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 3.0
+    },
+    {
+     "M": 16,
+     "symbol_error_rate": 0.0285,
+     "trials": 2000,
+     "bits_lower_bound": 3.701840884062928
+    },
+    {
+     "M": 32,
+     "symbol_error_rate": 0.42,
+     "trials": 2000,
+     "bits_lower_bound": 1.9377836546038592
+    },
+    {
+     "M": 64,
+     "symbol_error_rate": 0.7525,
+     "trials": 2000,
+     "bits_lower_bound": 0.6948052380229672
+    },
+    {
+     "M": 128,
+     "symbol_error_rate": 0.8925,
+     "trials": 2000,
+     "bits_lower_bound": 0.27027007405756454
+    },
+    {
+     "M": 256,
+     "symbol_error_rate": 0.938,
+     "trials": 2000,
+     "bits_lower_bound": 0.16596294034771386
+    }
+   ]
+  },
+  {
+   "epoch_jd": 2461087.5,
+   "sigma": 0.08548482193179759,
+   "max_wave_mismatch_sigma": 0.6020902096905156,
+   "best": {
+    "M": 32,
+    "symbol_error_rate": 0.01,
+    "trials": 2000,
+    "bits_lower_bound": 4.8696649010002195
+   },
+   "rows": [
+    {
+     "M": 2,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 1.0
+    },
+    {
+     "M": 4,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 2.0
+    },
+    {
+     "M": 8,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 3.0
+    },
+    {
+     "M": 16,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 4.0
+    },
+    {
+     "M": 32,
+     "symbol_error_rate": 0.01,
+     "trials": 2000,
+     "bits_lower_bound": 4.8696649010002195
+    },
+    {
+     "M": 64,
+     "symbol_error_rate": 0.2705,
+     "trials": 2000,
+     "bits_lower_bound": 3.5409645905524405
+    },
+    {
+     "M": 128,
+     "symbol_error_rate": 0.6815,
+     "trials": 2000,
+     "bits_lower_bound": 1.3344685874790638
+    },
+    {
+     "M": 256,
+     "symbol_error_rate": 0.836,
+     "trials": 2000,
+     "bits_lower_bound": 0.6729270053008918
+    }
+   ]
+  },
+  {
+   "epoch_jd": 2461110.5,
+   "sigma": 0.08548482193179759,
+   "max_wave_mismatch_sigma": 0.07156153836396839,
+   "best": {
+    "M": 128,
+    "symbol_error_rate": 0.0785,
+    "trials": 2000,
+    "bits_lower_bound": 6.0545165839279935
+   },
+   "rows": [
+    {
+     "M": 2,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 1.0
+    },
+    {
+     "M": 4,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 2.0
+    },
+    {
+     "M": 8,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 3.0
+    },
+    {
+     "M": 16,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 4.0
+    },
+    {
+     "M": 32,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 5.0
+    },
+    {
+     "M": 64,
+     "symbol_error_rate": 0.0065,
+     "trials": 2000,
+     "bits_lower_bound": 5.904575966230628
+    },
+    {
+     "M": 128,
+     "symbol_error_rate": 0.0785,
+     "trials": 2000,
+     "bits_lower_bound": 6.0545165839279935
+    },
+    {
+     "M": 256,
+     "symbol_error_rate": 0.387,
+     "trials": 2000,
+     "bits_lower_bound": 3.943348991543871
+    }
+   ]
+  },
+  {
+   "epoch_jd": 2461133.5,
+   "sigma": 0.08548482193179759,
+   "max_wave_mismatch_sigma": 0.9437881721147339,
+   "best": {
+    "M": 16,
+    "symbol_error_rate": 0.001,
+    "trials": 2000,
+    "bits_lower_bound": 3.9846853516669305
+   },
+   "rows": [
+    {
+     "M": 2,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 1.0
+    },
+    {
+     "M": 4,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 2.0
+    },
+    {
+     "M": 8,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 3.0
+    },
+    {
+     "M": 16,
+     "symbol_error_rate": 0.001,
+     "trials": 2000,
+     "bits_lower_bound": 3.9846853516669305
+    },
+    {
+     "M": 32,
+     "symbol_error_rate": 0.21,
+     "trials": 2000,
+     "bits_lower_bound": 3.2181360348874826
+    },
+    {
+     "M": 64,
+     "symbol_error_rate": 0.6705,
+     "trials": 2000,
+     "bits_lower_bound": 1.077819101893322
+    },
+    {
+     "M": 128,
+     "symbol_error_rate": 0.8395,
+     "trials": 2000,
+     "bits_lower_bound": 0.4974948327654465
+    },
+    {
+     "M": 256,
+     "symbol_error_rate": 0.9105,
+     "trials": 2000,
+     "bits_lower_bound": 0.28634251909548514
+    }
+   ]
+  },
+  {
+   "epoch_jd": 2461156.5,
+   "sigma": 0.08548482193179759,
+   "max_wave_mismatch_sigma": 0.9294735486594388,
+   "best": {
+    "M": 16,
+    "symbol_error_rate": 0.0,
+    "trials": 2000,
+    "bits_lower_bound": 4.0
+   },
+   "rows": [
+    {
+     "M": 2,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 1.0
+    },
+    {
+     "M": 4,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 2.0
+    },
+    {
+     "M": 8,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 3.0
+    },
+    {
+     "M": 16,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 4.0
+    },
+    {
+     "M": 32,
+     "symbol_error_rate": 0.1525,
+     "trials": 2000,
+     "bits_lower_bound": 3.628423706877668
+    },
+    {
+     "M": 64,
+     "symbol_error_rate": 0.6365,
+     "trials": 2000,
+     "bits_lower_bound": 1.2499111759132027
+    },
+    {
+     "M": 128,
+     "symbol_error_rate": 0.8285,
+     "trials": 2000,
+     "bits_lower_bound": 0.5487500693087837
+    },
+    {
+     "M": 256,
+     "symbol_error_rate": 0.9025,
+     "trials": 2000,
+     "bits_lower_bound": 0.32407571156489734
+    }
+   ]
+  },
+  {
+   "epoch_jd": 2461179.5,
+   "sigma": 0.08548482193179759,
+   "max_wave_mismatch_sigma": 0.7622312846404932,
+   "best": {
+    "M": 32,
+    "symbol_error_rate": 0.054,
+    "trials": 2000,
+    "bits_lower_bound": 4.429321808872917
+   },
+   "rows": [
+    {
+     "M": 2,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 1.0
+    },
+    {
+     "M": 4,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 2.0
+    },
+    {
+     "M": 8,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 3.0
+    },
+    {
+     "M": 16,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 4.0
+    },
+    {
+     "M": 32,
+     "symbol_error_rate": 0.054,
+     "trials": 2000,
+     "bits_lower_bound": 4.429321808872917
+    },
+    {
+     "M": 64,
+     "symbol_error_rate": 0.519,
+     "trials": 2000,
+     "bits_lower_bound": 1.8988335963525862
+    },
+    {
+     "M": 128,
+     "symbol_error_rate": 0.7815,
+     "trials": 2000,
+     "bits_lower_bound": 0.7809238439455841
+    },
+    {
+     "M": 256,
+     "symbol_error_rate": 0.883,
+     "trials": 2000,
+     "bits_lower_bound": 0.4203103839963953
+    }
+   ]
+  },
+  {
+   "epoch_jd": 2461202.5,
+   "sigma": 0.08548482193179759,
+   "max_wave_mismatch_sigma": 0.6295284260329708,
+   "best": {
+    "M": 32,
+    "symbol_error_rate": 0.04,
+    "trials": 2000,
+    "bits_lower_bound": 4.559539958502111
+   },
+   "rows": [
+    {
+     "M": 2,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 1.0
+    },
+    {
+     "M": 4,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 2.0
+    },
+    {
+     "M": 8,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 3.0
+    },
+    {
+     "M": 16,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 4.0
+    },
+    {
+     "M": 32,
+     "symbol_error_rate": 0.04,
+     "trials": 2000,
+     "bits_lower_bound": 4.559539958502111
+    },
+    {
+     "M": 64,
+     "symbol_error_rate": 0.4415,
+     "trials": 2000,
+     "bits_lower_bound": 2.370928092984429
+    },
+    {
+     "M": 128,
+     "symbol_error_rate": 0.773,
+     "trials": 2000,
+     "bits_lower_bound": 0.8250018779119728
+    },
+    {
+     "M": 256,
+     "symbol_error_rate": 0.879,
+     "trials": 2000,
+     "bits_lower_bound": 0.4407348092202552
+    }
+   ]
+  },
+  {
+   "epoch_jd": 2461225.5,
+   "sigma": 0.08548482193179759,
+   "max_wave_mismatch_sigma": 0.5673978090882903,
+   "best": {
+    "M": 32,
+    "symbol_error_rate": 0.0065,
+    "trials": 2000,
+    "bits_lower_bound": 4.911226009715863
+   },
+   "rows": [
+    {
+     "M": 2,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 1.0
+    },
+    {
+     "M": 4,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 2.0
+    },
+    {
+     "M": 8,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 3.0
+    },
+    {
+     "M": 16,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 4.0
+    },
+    {
+     "M": 32,
+     "symbol_error_rate": 0.0065,
+     "trials": 2000,
+     "bits_lower_bound": 4.911226009715863
+    },
+    {
+     "M": 64,
+     "symbol_error_rate": 0.248,
+     "trials": 2000,
+     "bits_lower_bound": 3.7095417957474623
+    },
+    {
+     "M": 128,
+     "symbol_error_rate": 0.6645,
+     "trials": 2000,
+     "bits_lower_bound": 1.435571746956989
+    },
+    {
+     "M": 256,
+     "symbol_error_rate": 0.825,
+     "trials": 2000,
+     "bits_lower_bound": 0.7356425795348853
+    }
+   ]
+  },
+  {
+   "epoch_jd": 2461248.5,
+   "sigma": 0.08548482193179759,
+   "max_wave_mismatch_sigma": 0.3652030274830488,
+   "best": {
+    "M": 32,
+    "symbol_error_rate": 0.001,
+    "trials": 2000,
+    "bits_lower_bound": 4.983638045952151
+   },
+   "rows": [
+    {
+     "M": 2,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 1.0
+    },
+    {
+     "M": 4,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 2.0
+    },
+    {
+     "M": 8,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 3.0
+    },
+    {
+     "M": 16,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 4.0
+    },
+    {
+     "M": 32,
+     "symbol_error_rate": 0.001,
+     "trials": 2000,
+     "bits_lower_bound": 4.983638045952151
+    },
+    {
+     "M": 64,
+     "symbol_error_rate": 0.0985,
+     "trials": 2000,
+     "bits_lower_bound": 4.94701533590088
+    },
+    {
+     "M": 128,
+     "symbol_error_rate": 0.45,
+     "trials": 2000,
+     "bits_lower_bound": 2.8623174369647173
+    },
+    {
+     "M": 256,
+     "symbol_error_rate": 0.7275,
+     "trials": 2000,
+     "bits_lower_bound": 1.339078725377945
+    }
+   ]
+  },
+  {
+   "epoch_jd": 2461271.5,
+   "sigma": 0.08548482193179759,
+   "max_wave_mismatch_sigma": 0.44013913622832485,
+   "best": {
+    "M": 32,
+    "symbol_error_rate": 0.003,
+    "trials": 2000,
+    "bits_lower_bound": 4.955673359223917
+   },
+   "rows": [
+    {
+     "M": 2,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 1.0
+    },
+    {
+     "M": 4,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 2.0
+    },
+    {
+     "M": 8,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 3.0
+    },
+    {
+     "M": 16,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 4.0
+    },
+    {
+     "M": 32,
+     "symbol_error_rate": 0.003,
+     "trials": 2000,
+     "bits_lower_bound": 4.955673359223917
+    },
+    {
+     "M": 64,
+     "symbol_error_rate": 0.183,
+     "trials": 2000,
+     "bits_lower_bound": 4.219561642818432
+    },
+    {
+     "M": 128,
+     "symbol_error_rate": 0.6,
+     "trials": 2000,
+     "bits_lower_bound": 1.8358385934820323
+    },
+    {
+     "M": 256,
+     "symbol_error_rate": 0.7945,
+     "trials": 2000,
+     "bits_lower_bound": 0.9156935554275343
+    }
+   ]
+  },
+  {
+   "epoch_jd": 2461294.5,
+   "sigma": 0.08548482193179759,
+   "max_wave_mismatch_sigma": 1.4927038895849647,
+   "best": {
+    "M": 8,
+    "symbol_error_rate": 0.0,
+    "trials": 2000,
+    "bits_lower_bound": 3.0
+   },
+   "rows": [
+    {
+     "M": 2,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 1.0
+    },
+    {
+     "M": 4,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 2.0
+    },
+    {
+     "M": 8,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 3.0
+    },
+    {
+     "M": 16,
+     "symbol_error_rate": 0.1325,
+     "trials": 2000,
+     "bits_lower_bound": 2.9180821986484116
+    },
+    {
+     "M": 32,
+     "symbol_error_rate": 0.561,
+     "trials": 2000,
+     "bits_lower_bound": 1.2314591999784312
+    },
+    {
+     "M": 64,
+     "symbol_error_rate": 0.832,
+     "trials": 2000,
+     "bits_lower_bound": 0.3737939915062025
+    },
+    {
+     "M": 128,
+     "symbol_error_rate": 0.9275,
+     "trials": 2000,
+     "bits_lower_bound": 0.14281029720663607
+    },
+    {
+     "M": 256,
+     "symbol_error_rate": 0.9615,
+     "trials": 2000,
+     "bits_lower_bound": 0.07805720763218549
+    }
+   ]
+  },
+  {
+   "epoch_jd": 2461317.5,
+   "sigma": 0.08548482193179759,
+   "max_wave_mismatch_sigma": 0.14627631590728346,
+   "best": {
+    "M": 64,
+    "symbol_error_rate": 0.008,
+    "trials": 2000,
+    "bits_lower_bound": 5.8849602158536936
+   },
+   "rows": [
+    {
+     "M": 2,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 1.0
+    },
+    {
+     "M": 4,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 2.0
+    },
+    {
+     "M": 8,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 3.0
+    },
+    {
+     "M": 16,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 4.0
+    },
+    {
+     "M": 32,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 5.0
+    },
+    {
+     "M": 64,
+     "symbol_error_rate": 0.008,
+     "trials": 2000,
+     "bits_lower_bound": 5.8849602158536936
+    },
+    {
+     "M": 128,
+     "symbol_error_rate": 0.1015,
+     "trials": 2000,
+     "bits_lower_bound": 5.816915977343516
+    },
+    {
+     "M": 256,
+     "symbol_error_rate": 0.421,
+     "trials": 2000,
+     "bits_lower_bound": 3.6524606050270547
+    }
+   ]
+  },
+  {
+   "epoch_jd": 2461340.5,
+   "sigma": 0.08548482193179759,
+   "max_wave_mismatch_sigma": 0.22910369099429076,
+   "best": {
+    "M": 64,
+    "symbol_error_rate": 0.055,
+    "trials": 2000,
+    "bits_lower_bound": 5.363981244346745
+   },
+   "rows": [
+    {
+     "M": 2,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 1.0
+    },
+    {
+     "M": 4,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 2.0
+    },
+    {
+     "M": 8,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 3.0
+    },
+    {
+     "M": 16,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 4.0
+    },
+    {
+     "M": 32,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 5.0
+    },
+    {
+     "M": 64,
+     "symbol_error_rate": 0.055,
+     "trials": 2000,
+     "bits_lower_bound": 5.363981244346745
+    },
+    {
+     "M": 128,
+     "symbol_error_rate": 0.3435,
+     "trials": 2000,
+     "bits_lower_bound": 3.6712581590268716
+    },
+    {
+     "M": 256,
+     "symbol_error_rate": 0.6475,
+     "trials": 2000,
+     "bits_lower_bound": 1.887375177856783
+    }
+   ]
+  },
+  {
+   "epoch_jd": 2461363.5,
+   "sigma": 0.08548482193179759,
+   "max_wave_mismatch_sigma": 1.010643574351393,
+   "best": {
+    "M": 16,
+    "symbol_error_rate": 0.0015,
+    "trials": 2000,
+    "bits_lower_bound": 3.9779060127133885
+   },
+   "rows": [
+    {
+     "M": 2,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 1.0
+    },
+    {
+     "M": 4,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 2.0
+    },
+    {
+     "M": 8,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 3.0
+    },
+    {
+     "M": 16,
+     "symbol_error_rate": 0.0015,
+     "trials": 2000,
+     "bits_lower_bound": 3.9779060127133885
+    },
+    {
+     "M": 32,
+     "symbol_error_rate": 0.219,
+     "trials": 2000,
+     "bits_lower_bound": 3.15669368390473
+    },
+    {
+     "M": 64,
+     "symbol_error_rate": 0.6755,
+     "trials": 2000,
+     "bits_lower_bound": 1.05313933530394
+    },
+    {
+     "M": 128,
+     "symbol_error_rate": 0.841,
+     "trials": 2000,
+     "bits_lower_bound": 0.49060431745731137
+    },
+    {
+     "M": 256,
+     "symbol_error_rate": 0.911,
+     "trials": 2000,
+     "bits_lower_bound": 0.28402090881917097
+    }
+   ]
+  },
+  {
+   "epoch_jd": 2461386.5,
+   "sigma": 0.08548482193179759,
+   "max_wave_mismatch_sigma": 0.4479072240152141,
+   "best": {
+    "M": 32,
+    "symbol_error_rate": 0.003,
+    "trials": 2000,
+    "bits_lower_bound": 4.955673359223917
+   },
+   "rows": [
+    {
+     "M": 2,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 1.0
+    },
+    {
+     "M": 4,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 2.0
+    },
+    {
+     "M": 8,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 3.0
+    },
+    {
+     "M": 16,
+     "symbol_error_rate": 0.0,
+     "trials": 2000,
+     "bits_lower_bound": 4.0
+    },
+    {
+     "M": 32,
+     "symbol_error_rate": 0.003,
+     "trials": 2000,
+     "bits_lower_bound": 4.955673359223917
+    },
+    {
+     "M": 64,
+     "symbol_error_rate": 0.1715,
+     "trials": 2000,
+     "bits_lower_bound": 4.313771825419287
+    },
+    {
+     "M": 128,
+     "symbol_error_rate": 0.5655,
+     "trials": 2000,
+     "bits_lower_bound": 2.0603135058603543
+    },
+    {
+     "M": 256,
+     "symbol_error_rate": 0.785,
+     "trials": 2000,
+     "bits_lower_bound": 0.9735005724319503
+    }
+   ]
+  }
+ ],
+ "ignore_by_epoch_summary": {
+  "epochs": 16,
+  "bits_min": 3.0,
+  "bits_max": 6.0545165839279935
+ }
+}
