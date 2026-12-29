@@ -20,6 +20,8 @@ trial scatter, not digit for digit.
 
 Run from the repo root (about a minute):
     python experiments/orbit_layout_compare.py [trials_per_M]
+Only a run at the published 2,000 trials writes the published results file; any
+other count writes orbit_layout_compare_results_<count>trials.json beside it.
 """
 
 import json
@@ -41,6 +43,7 @@ HARMONICS = (2, 3, 5)
 PAIRS = ((0, 1), (1, 2), (0, 2))
 SIZES = (2, 4, 8, 16, 32, 64, 128, 256)
 WINDOW_SHARES = (0.025, 0.05, 0.1, 0.2, 0.5, 1.0)
+PUBLISHED_TRIALS = 2000
 
 # Published 500 km densities, kg/m^3 (sources: PR 20, net9_codebook_forces.py).
 # On the outside orbits they are an upper bound, not a value: the lowest
@@ -186,7 +189,14 @@ def lowest_altitude(layout):
     return min(harmonic_orbits(HARMONICS, orbit_layout=layout)[1]) - R_EARTH
 
 
-def main(trials=2000, seed=2026):
+def results_path(trials):
+    """The published file at the published trial count, else a file of its own."""
+    suffix = '' if trials == PUBLISHED_TRIALS else f'_{trials}trials'
+    return os.path.join(os.path.dirname(__file__),
+                        f'orbit_layout_compare_results{suffix}.json')
+
+
+def main(trials=PUBLISHED_TRIALS, seed=2026):
     pool = build_pool(256, np.random.default_rng(seed))
     out = dict(trials=trials, pool=len(pool), layouts=[], window=[], range=[], forces=[])
 
@@ -252,11 +262,11 @@ def main(trials=2000, seed=2026):
         out['forces'].append(row)
         print(f"   {layout:8s} sunlight only {row['sunlight_only']:.4f}   mean "
               f"{row['mean_density']:.4f}   high {row['high_density']:.4f} rad/s")
-    path = os.path.join(os.path.dirname(__file__), 'orbit_layout_compare_results.json')
+    path = results_path(trials)
     with open(path, 'w') as f:
         json.dump(out, f, indent=1)
     print('wrote', path)
 
 
 if __name__ == '__main__':
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else 2000)
+    main(int(sys.argv[1]) if len(sys.argv) > 1 else PUBLISHED_TRIALS)

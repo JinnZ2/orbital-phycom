@@ -301,7 +301,7 @@ fractional h       expander_config() stores harmonics as int(h), so (1/2, 1/3, 1
                    avoids fractions. Fixed 2026-12-28, item 12
 ```
 
-12. **Two different expanders could share one identity** (2026-12-28, found by DeepSeek in review WO-ORBITS1, reproduced here; older than the orbit move). `expander_config()` recorded an extra force by its `__qualname__`. Forces made by one factory share that name, so a sender on mean 500 km air and a receiver on high 500 km air had the same `expander_id`, and `open_seed()` answered VERIFIED.
+12. **Two different expanders could share one identity** (2026-12-28, found by DeepSeek and by Kimi, each on its own, in review WO-ORBITS1, reproduced here; older than the orbit move). `expander_config()` recorded an extra force by its `__qualname__`. Forces made by one factory share that name, so a sender on mean 500 km air and a receiver on high 500 km air had the same `expander_id`, and `open_seed()` answered VERIFIED.
 
 ```
 receiver on the wrong air, 1 mm/s, 3 pushes      packets accepted   patterns read wrong

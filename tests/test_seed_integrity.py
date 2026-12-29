@@ -153,6 +153,14 @@ class TestIdentity:
             extra_acceleration=self._drag(5.2148e-13)), **KW) for _ in range(2))
         assert a == b
 
+    def test_zero_force_is_refused_though_it_changes_nothing(self):
+        """The check errs toward refusing (Kimi, WO-ORBITS1 R6)."""
+        none = ThreeSatelliteExpander()
+        zero = ThreeSatelliteExpander(extra_acceleration=self._drag(0.0))
+        assert np.array_equal(none.expand_seed(KNOWN, **KW)[1],
+                              zero.expand_seed(KNOWN, **KW)[1])
+        assert si.expander_id(none, **KW) != si.expander_id(zero, **KW)
+
     @pytest.mark.parametrize("name", [None, "", "  ", 7])
     def test_force_without_a_name_has_no_identity(self, name):
         force = self._drag(5.2148e-13, named=False)

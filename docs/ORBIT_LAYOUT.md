@@ -29,6 +29,8 @@ a whole run                PHYCOM_ORBIT_LAYOUT=inside python <any script here>
 a misspelled name          raises an error, never falls back
 ```
 
+These take the default, so run bare they now run outside: `simulations/02`, `03`, `05` and `06`, `experiments/net9_codebook.py`, and the demos in `core/detection.py`, `core/seed_recovery.py` and `core/enhanced_recovery.py`. Only the training-data generator is pinned to inside.
+
 Every number published here before 2026-12-26 came from the inside orbits. The second or third line gets it back, noise included.
 
 ## What it costs
@@ -69,6 +71,7 @@ longest these orbits allow, 34,383 5.8
 - The stated signal strength, 30 dB, is taken to hold at 6,871 km, the model's own typical range at 500 km. That is an assumption, not a measured link.
 - One range is used for all three pairs. Real pairs run from 3,385 to 10,190 km in the first 15 minutes.
 - The gravity term is treated as fresh random noise in every sample. A real leftover would drift smoothly, so 6.3 bits is a model figure, not a claim about hardware.
+- Three gaps in the noise model, older than this change and left as they are. Ionosphere noise is one fixed value at every height, 1e-9 rad/s, too small to move any figure here. Drag is named among the leftovers but has no term: at 500 km it would be about 0.01 rad/s at mean density and 0.08 at high density, against 0.51 for gravity. Quantization noise is named and never computed.
 - The `inside` setting keeps the old noise, so old numbers come back exactly. Below ground the gravity formula has no meaning.
 
 ## Why the bits fall
@@ -119,10 +122,14 @@ STILL TRUE    core/drag_force.py returns almost exactly zero up there; it alread
 ```
 expander identity   inside keeps the identity it had, so old packets still open under it;
                     outside has a different one, so a mixed pair is refused, not misread
+extra forces        a force names itself in force_id, parameters included, or no identity is given.
+                    A named force of zero strength expands the same as no force but is still refused:
+                    the check errs toward refusing
 saved digests       the pinned inside digest is unchanged; an outside digest is pinned beside it
 training data       seed_output_pairs.json and exercise_solutions.json are inside data. They now
                     say so, and their generator is pinned to inside so a rerun reproduces them
-codebook results    a run on the outside orbits writes its own *_outside.json file
+codebook results    a run on the outside orbits writes its own *_outside.json file. A rerun at another
+                    trial count still replaces the file of its layout
 ```
 
 ## Not tried

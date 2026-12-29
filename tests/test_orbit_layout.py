@@ -174,3 +174,8 @@ class TestSecondPropagator:
         _, p, _ = exp.expand_seed(KNOWN, **KW)
         q = compare.expand_net([si.net_components(KNOWN)], layout, **KW)[0]
         assert si.expansions_agree(p, q, tol=1e-4)[0]
+
+    def test_a_short_rerun_leaves_the_published_file(self):
+        published = compare.results_path(compare.PUBLISHED_TRIALS)
+        assert os.path.basename(published) == "orbit_layout_compare_results.json"
+        assert compare.results_path(20) != published
