@@ -106,6 +106,22 @@ plus drag at high 500 km density                 2.7       0.03
 
 Sunlight here pushes along +x, so the Sun sits on the -x side. The air is held still. Air that turns with the Earth would lower the two drag rows by about 3 percent inside and 6 percent outside.
 
+## Not in the model: the Moon and the Sun
+
+Tested 2026-12-29 (`experiments/orbit_tides.py`), outside orbits, 1 mm/s, 3 pushes, 2,000 trials. Over 15 minutes their tides add 2.5 to 4.8 mm/s, more than the push itself.
+
+```
+receiver                                        bits per seed
+includes the tides, like the sender             6.3
+leaves them out, both bodies on the start line  3.0
+leaves them out, both at 90 degrees             4.4
+leaves them out, Moon at 60, Sun at 150         6.3
+has their strength 1 percent off                6.3
+has their strength 10 percent off               5.9
+```
+
+The error is nearly the same for every pattern, but it does not cancel, because the decoder compares whole waveforms. So the 6.3 above holds only if both ends include the tides or neither end meets them. Not tested: bodies off the orbit plane in the bit runs, the Moon at its nearest, windows over 15 minutes. The bodies are held still at mean distance.
+
 ## Air at the new height
 
 ```
