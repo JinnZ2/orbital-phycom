@@ -9,6 +9,16 @@ density (`tests/test_net9_codebook_forces.py`). The results table and the
 SUPERSEDED for every scenario with forces (S1 to S3). The first JSON is in git
 history at 0b007c8; `net9_codebook_forces_results.json` now holds the rerun.
 
+## Note, 2026-12-30: force conventions stated
+
+`SUN_DIR = [1, 0, 0]` is the direction sunlight travels, away from the Sun
+(+x anti-sun), so the SRP acceleration is `+A_SRP * SUN_DIR`; the earlier
+"fixed sun-line [1, 0, 0]" wording did not say which way. A sign test now
+checks the +x push. Drag uses the inertial satellite velocity `v` and leaves
+out the air turning with the Earth: the co-rotating wind `omega_E x r` is
+about 0.5 km/s at the equator, a few percent of orbital speed. No rerun and no
+change to the numbers; `make_forces()` is unchanged.
+
 Rerun, 400 trials, best row per scenario, bits per seed. "Claude" is the
 reviewer's separately reported rerun.
 

@@ -71,6 +71,13 @@ P5  FORCES THE MODEL LEAVES OUT
     spread at 500 km (2.5e-14 at 600 K to 5.2e-12 at 1600 K exospheric temperature,
     same Jacchia table); kept as written, this note beside it.
 
+    note 2026-12-30 (Perplexity, DeepSeek V4.1 Flash 1214 self-report):
+    force conventions stated. SUN_DIR = [1,0,0] is the direction sunlight travels,
+    away from the Sun (+x anti-sun), so the SRP push is +x; a sign test covers it.
+    Drag uses the inertial velocity and leaves out the air turning with the Earth
+    (co-rotating wind omega_E x r, about 0.5 km/s at the equator, a few percent of
+    orbital speed). Numbers and code behavior are unchanged; no rerun.
+
     correction 2026-12-26 (Perplexity, Claude Sonnet 5.6; error found by Claude):
     the note above is wrong for every case with forces. make_forces() used |v| instead
     of |v|^2, so drag was about 10,000x too weak. Rerun: 5.5 / 6.9 bits (default / 2 mm/s)

@@ -36,12 +36,17 @@ file for what that means given the expander's orbit radii):
 
 SRP: constant magnitude P_SOLAR * CR * A / m from core.physics_constants
 (P_SOLAR = 4.56e-6 N/m^2 at 1 AU, CR = 1.2, A = 1.0 m^2, m = 50 kg), fixed
-sun-line direction [1, 0, 0] in the integration frame. No Earth shadow, no
-attitude dependence.
+sun-line direction [1, 0, 0] in the integration frame. SUN_DIR is the direction
+sunlight travels, away from the Sun: +x is anti-sun, so the push is
++A_SRP * SUN_DIR. A frame that puts +x toward the Sun must flip SUN_DIR. No
+Earth shadow, no attitude dependence.
 
 Satellite drag parameters: Cd = 2.2, A = 1.0 m^2, m = 50 kg (the repo's
 SAT_*_DEFAULT), so Cd*A/m = 0.044 m^2/kg. Drag acts opposite the velocity
 vector with the case density held constant: 0.5 * rho * |v|**2 * (Cd*A/m).
+The velocity is the inertial satellite velocity v; the drag leaves out the air
+turning with the Earth (the co-rotating wind omega_E x r, about 0.5 km/s at the
+equator, a few percent of orbital speed).
 
 Correction 2026-12-26: the first run (commit 0b007c8) used |v| instead of
 |v|**2 in make_forces(), so the drag tested was about 10,000 times too weak.
@@ -92,6 +97,7 @@ RHO_500KM = {
 # own defaults, so the force magnitudes line up with core/noise_model.py.
 BALLISTIC = SAT_CD_DEFAULT * SAT_AREA_DEFAULT / SAT_MASS_DEFAULT
 A_SRP = P_SOLAR * SAT_CR_DEFAULT * SAT_AREA_DEFAULT / SAT_MASS_DEFAULT
+# Direction sunlight travels, away from the Sun: +x is anti-sun.
 SUN_DIR = np.array([1.0, 0.0, 0.0])
 
 # Orbit radii (m) of the inside layout every result here was measured on.
@@ -99,10 +105,16 @@ INSIDE_RADII = (4328.4588e3, 3303.2323e3, 2349.8489e3)
 
 
 def make_forces(rho):
-    """extra_acceleration(r, v): SRP (fixed sun-line) + drag at density rho."""
+    """extra_acceleration(r, v): SRP (fixed sun-line) + drag at density rho.
+
+    SUN_DIR = [1, 0, 0] points away from the Sun along the sunlight, so SRP
+    pushes +x. Drag uses inertial v and leaves out the co-rotating air
+    (omega_E x r).
+    """
     def extra(r, v):
         v_mag = np.linalg.norm(v)
         a = A_SRP * SUN_DIR
+        # v is inertial; the co-rotating air (omega_E x r) is left out.
         if v_mag > 0:
             a = a - 0.5 * rho * v_mag**2 * BALLISTIC * (v / v_mag)
         return a

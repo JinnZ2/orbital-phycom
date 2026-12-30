@@ -1,4 +1,4 @@
-"""The experiment's drag must match core/drag_force.py at the same density."""
+"""Drag matches core/drag_force.py at the same density, and SRP pushes away from the Sun."""
 
 import os
 import sys
@@ -26,6 +26,22 @@ class TestMakeForcesMatchesCoreDrag(unittest.TestCase):
                                        return_value=rho):
                     expected = drag_force.compute_drag_acceleration(r, v)
                 np.testing.assert_allclose(drag, expected, rtol=1e-9, atol=1e-20)
+
+
+class TestSunlightPushSign(unittest.TestCase):
+
+    def test_sunlight_push_points_away_from_sun_along_plus_x(self):
+        """SUN_DIR = [1,0,0] is anti-sun, so the SRP push is +x."""
+        for v in ([0.0, 0.0, 0.0], [0.0, 9600.0, 0.0], [-3000.0, 0.0, 12000.0]):
+            a = forces.make_forces(0.0)(np.zeros(3), np.array(v))
+            np.testing.assert_allclose(a, [forces.A_SRP, 0.0, 0.0],
+                                       rtol=0.0, atol=1e-18)
+
+    def test_srp_sign_survives_opposing_drag(self):
+        rho = forces.RHO_500KM['ussra76_mean']
+        a = forces.make_forces(rho)(np.zeros(3), np.array([0.0, 9600.0, 0.0]))
+        self.assertAlmostEqual(a[0], forces.A_SRP, places=20)
+        self.assertLess(a[1], 0.0)
 
 
 class TestLayoutSelection(unittest.TestCase):
