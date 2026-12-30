@@ -78,6 +78,17 @@ P5  FORCES THE MODEL LEAVES OUT
     (co-rotating wind omega_E x r, about 0.5 km/s at the equator, a few percent of
     orbital speed). Numbers and code behavior are unchanged; no rerun.
 
+    note 2026-12-30 (Perplexity, DeepSeek V4.1 Flash 1214 self-report), label correction:
+    the 0.5 km/s in the note above is the air's speed at 500 km altitude over the
+    equator. At the three radii this script runs, omega_E x r is 0.17, 0.24 and
+    0.32 km/s. "A few percent" of orbital speed still holds.
+
+    note 2026-12-30 (Perplexity, DeepSeek V4.1 Flash 1214 self-report), inside-Earth scope:
+    the statement in the 2026-12-26 note that the expander's harmonic orbits lie
+    inside the Earth holds only for the legacy inside setting. Once PR #21 is in,
+    outside orbits are the default; inside orbits apply only when the layout is
+    named or PHYCOM_ORBIT_LAYOUT=inside.
+
     correction 2026-12-26 (Perplexity, Claude Sonnet 5.6; error found by Claude):
     the note above is wrong for every case with forces. make_forces() used |v| instead
     of |v|^2, so drag was about 10,000x too weak. Rerun: 5.5 / 6.9 bits (default / 2 mm/s)

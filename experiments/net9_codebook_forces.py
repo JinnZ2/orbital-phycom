@@ -45,8 +45,13 @@ Satellite drag parameters: Cd = 2.2, A = 1.0 m^2, m = 50 kg (the repo's
 SAT_*_DEFAULT), so Cd*A/m = 0.044 m^2/kg. Drag acts opposite the velocity
 vector with the case density held constant: 0.5 * rho * |v|**2 * (Cd*A/m).
 The velocity is the inertial satellite velocity v; the drag leaves out the air
-turning with the Earth (the co-rotating wind omega_E x r, about 0.5 km/s at the
-equator, a few percent of orbital speed).
+turning with the Earth (the co-rotating wind omega_E x r: about 0.5 km/s at
+500 km altitude over the equator, and 0.17, 0.24 and 0.32 km/s at the three
+inside radii this script runs; still a few percent of orbital speed).
+
+Correction 2026-12-30: the co-rotating wind was first labelled "about 0.5 km/s
+at the equator". That is the air's speed at 500 km altitude over the equator;
+at the three inside radii this script runs it is 0.17, 0.24 and 0.32 km/s.
 
 Correction 2026-12-26: the first run (commit 0b007c8) used |v| instead of
 |v|**2 in make_forces(), so the drag tested was about 10,000 times too weak.
@@ -64,8 +69,11 @@ Run from the repo root:
 The run uses the legacy inside orbits unless told otherwise. With PR #21 merged,
     PHYCOM_ORBIT_LAYOUT=outside python experiments/net9_codebook_forces.py
 runs the outside orbits and writes net9_codebook_forces_results_outside.json.
+A trial count other than 400 gets its own file name with the layout and trial
+count.
 """
 
+import inspect
 import json
 import os
 import sys
@@ -118,6 +126,7 @@ def make_forces(rho):
         if v_mag > 0:
             a = a - 0.5 * rho * v_mag**2 * BALLISTIC * (v / v_mag)
         return a
+    extra.force_id = f'sunlight +x and drag(rho={rho!r})'
     return extra
 
 
@@ -164,10 +173,17 @@ def run_case(name, op, true_exp, dec_exp, pool, trials, Ms, rng):
 
 
 def force_magnitudes():
-    """Order-of-magnitude table for the results file (at |v| of each orbit)."""
+    """Order-of-magnitude table for the results file (at |v| of each orbit).
+
+    The radii are explicitly the legacy inside layout, so importing this
+    function alone does not follow the outside default once PR #21 is in.
+    """
     from core.physics_constants import MU_EARTH
     out = {}
-    for h, r in zip((2, 3, 5), ThreeSatelliteExpander().semi_major):
+    params = inspect.signature(ThreeSatelliteExpander).parameters
+    expander = (ThreeSatelliteExpander(orbit_layout='inside')
+                if 'orbit_layout' in params else ThreeSatelliteExpander())
+    for h, r in zip((2, 3, 5), expander.semi_major):
         v = np.sqrt(MU_EARTH / r)
         out[f'sat_h{h}'] = dict(
             radius_km=round(r / 1e3, 1), speed_km_s=round(v / 1e3, 3),
@@ -210,9 +226,18 @@ def select_layout():
     return layout
 
 
-def results_path(layout):
-    """Results file for a layout; inside keeps the first name."""
-    suffix = '' if layout == 'inside' else '_' + layout
+def results_path(layout, trials=400):
+    """Results file for a layout and trial count.
+
+    Inside at 400 trials keeps the original name. Any other layout or trial
+    count gets the layout and/or trial count in the file name.
+    """
+    parts = []
+    if layout != 'inside' or trials != 400:
+        parts.append(layout)
+    if trials != 400:
+        parts.append(f'{trials}trials')
+    suffix = '_' + '_'.join(parts) if parts else ''
     return os.path.join(os.path.dirname(__file__),
                         f'net9_codebook_forces_results{suffix}.json')
 
@@ -245,7 +270,7 @@ if __name__ == '__main__':
         for name, true_exp, dec_exp in pairs:
             out.append(run_case(name, op, true_exp, dec_exp, pool, trials, Ms,
                                np.random.default_rng(seed + 1)))
-    path = results_path(layout)
+    path = results_path(layout, trials)
     with open(path, 'w') as f:
         json.dump(dict(orbit_layout=layout, ballistic=BALLISTIC, a_srp=A_SRP, rho=RHO_500KM,
                        force_magnitudes=force_magnitudes(), runs=out), f, indent=1)

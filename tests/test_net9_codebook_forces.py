@@ -44,6 +44,17 @@ class TestSunlightPushSign(unittest.TestCase):
         self.assertLess(a[1], 0.0)
 
 
+class TestForceIdentity(unittest.TestCase):
+
+    def test_force_id_names_sunlight_direction_and_density(self):
+        ids = set()
+        for rho in forces.RHO_500KM.values():
+            force_id = forces.make_forces(rho).force_id
+            self.assertEqual(force_id, f'sunlight +x and drag(rho={rho!r})')
+            ids.add(force_id)
+        self.assertEqual(len(ids), 3)
+
+
 class TestLayoutSelection(unittest.TestCase):
 
     def test_unset_means_inside_for_orbits_and_noise(self):
@@ -70,6 +81,33 @@ class TestLayoutSelection(unittest.TestCase):
                          'net9_codebook_forces_results.json')
         self.assertEqual(os.path.basename(forces.results_path('outside')),
                          'net9_codebook_forces_results_outside.json')
+
+    def test_other_trial_counts_have_their_own_file_name(self):
+        self.assertEqual(os.path.basename(forces.results_path('inside', 100)),
+                         'net9_codebook_forces_results_inside_100trials.json')
+        self.assertEqual(os.path.basename(forces.results_path('outside', 100)),
+                         'net9_codebook_forces_results_outside_100trials.json')
+        self.assertEqual(os.path.basename(forces.results_path('inside', 400)),
+                         'net9_codebook_forces_results.json')
+
+    def test_force_magnitudes_names_the_inside_layout(self):
+        with mock.patch.dict(os.environ, {'PHYCOM_ORBIT_LAYOUT': 'outside'}):
+            magnitudes = forces.force_magnitudes()
+        for h, radius in zip((2, 3, 5), forces.INSIDE_RADII):
+            self.assertAlmostEqual(
+                magnitudes[f'sat_h{h}']['radius_km'], radius / 1e3, places=1)
+
+    def test_force_magnitudes_passes_inside_when_the_argument_exists(self):
+        seen = {}
+
+        class FakeExpander:
+            def __init__(self, orbit_layout=None):
+                seen['layout'] = orbit_layout
+                self.semi_major = forces.INSIDE_RADII
+
+        with mock.patch.object(forces, 'ThreeSatelliteExpander', FakeExpander):
+            forces.force_magnitudes()
+        self.assertEqual(seen['layout'], 'inside')
 
 
 if __name__ == '__main__':

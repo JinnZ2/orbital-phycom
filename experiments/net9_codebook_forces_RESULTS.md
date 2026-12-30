@@ -19,6 +19,10 @@ out the air turning with the Earth: the co-rotating wind `omega_E x r` is
 about 0.5 km/s at the equator, a few percent of orbital speed. No rerun and no
 change to the numbers; `make_forces()` is unchanged.
 
+Label correction, 2026-12-30: `0.5 km/s` is the air's speed at 500 km altitude
+over the equator. At the three radii this script runs, `omega_E x r` is 0.17,
+0.24 and 0.32 km/s. "A few percent" of orbital speed still holds. No rerun.
+
 Rerun, 400 trials, best row per scenario, bits per seed. "Claude" is the
 reviewer's separately reported rerun.
 
@@ -68,11 +72,19 @@ estimates and removes a common offset might recover the loss. UNTESTED.
 The 120-bit claim stays contradicted: no scenario exceeds 6.9 bits per seed.
 
 Note 2026-12-27: these numbers are for the legacy inside orbits. The script now
-holds both the orbits and the noise model to that layout by default, so a rerun
-after PR #21 (which makes outside orbits the default) does not overwrite them.
-PHYCOM_ORBIT_LAYOUT=outside runs the outside orbits and writes
-net9_codebook_forces_results_outside.json. No outside results with forces are
-reported yet.
+holds both the orbits and the noise model to that layout by default. A bare
+400-trial rerun on the inside orbits rewrites `net9_codebook_forces_results.json`;
+runs that are not 400 trials get a file name that includes the layout and
+trial count. PHYCOM_ORBIT_LAYOUT=outside runs the outside orbits and writes
+`net9_codebook_forces_results_outside.json`. No outside bit counts with forces
+are reported yet.
+
+Correction 2026-12-30: this note first said "a rerun after PR #21 (which makes
+outside orbits the default) does not overwrite them" and "No outside results
+with forces are reported yet". The first is false: the default inside layout
+still writes the base file, so a bare inside rerun overwrote it at its own
+trial count before the trial-count naming fix. The second was broader than what
+is reported here, which is bit counts.
 
 ---
 
@@ -99,7 +111,8 @@ forces added   SRP: constant magnitude P_SOLAR * CR * A / m = 1.0944e-7 m/s^2
                (P_SOLAR = 4.56e-6 N/m^2 from core.physics_constants, CR = 1.2,
                A = 1.0 m^2, m = 50 kg), fixed sun-line [1, 0, 0], no Earth
                shadow, no attitude model.
-               drag: -1/2 * rho * |v| * (Cd*A/m) * v_hat with Cd = 2.2,
+               drag: -1/2 * rho * |v|**2 * (Cd*A/m) * v_hat with Cd = 2.2,
+                     [corrected 2026-12-30: was |v|; code uses |v|**2]
                A = 1.0 m^2, m = 50 kg (Cd*A/m = 0.044 m^2/kg, the repo's own
                defaults), rho held constant per scenario:
 
@@ -130,6 +143,10 @@ scenarios (per operating point)
   S2  truth: SRP + mean drag; decoder: no forces      forces omitted
   S3  truth: SRP + low/high drag; decoder: mean       density mis-modeled
 ```
+
+Setup correction, 2026-12-30: the drag line first read
+`drag: -1/2 * rho * |v| * (Cd*A/m) * v_hat`. The code uses `|v|**2`; the
+2026-12-26 correction at the top records the same error.
 
 ## Results (best row per scenario, 400 trials each) [SUPERSEDED, see correction above]
 
@@ -217,6 +234,11 @@ orbit; on a real 500 km orbit (7.6 km/s, 94 min period) drag per window
 would be 1.5-3x smaller, which strengthens, not weakens, the common-mode
 conclusion. The inside-Earth orbit issue itself is untested here and is
 recorded as a dated note in README P5.
+
+Scope note, 2026-12-30: "The expander's harmonic orbits are inside the Earth"
+holds only for the legacy inside setting. Once PR #21 is in, outside orbits
+are the default; inside orbits still apply only when the layout is named or
+PHYCOM_ORBIT_LAYOUT=inside. The radius numbers above are the inside setting.
 
 Not tested:
 - estimate_reseed_interval() and long-horizon drift (P5's other half);
