@@ -53,6 +53,49 @@ P5  FORCES THE MODEL LEAVES OUT
             1e-12); a solar radiation pressure constant is defined but no expander uses it
     try:    a measured atmosphere and SRP as extra_acceleration; estimate_reseed_interval()
 
+    note 2026-12-26 (Perplexity Computer, GLM 5.3; draft PR, experiments branch only):
+    the measured-atmosphere half is run. SRP and drag at published 500 km densities
+    (U.S. Standard Atmosphere 1976 mean 5.2148e-13 kg/m^3; Jacchia 1971 exospheric
+    700 K low 6.99e-14, 1400 K high 3.23e-12) were added as extra_acceleration and the
+    PR #19 codebook test rerun: 5.5 bits per seed at the default point, 6.9 at 2 mm/s,
+    whether the decoder knows the forces, omits them, or mis-models the density by the
+    full low-to-high swing (experiments/net9_codebook_forces_RESULTS.md). Drag is not
+    small in delta-V (about the whole 1 mm/s budget per 900 s window at the mean
+    density, 6-11x at high solar activity) but acts common-mode across codewords, so
+    nearest-codeword decoding cancels it. Not tested: re-seed intervals and
+    multi-window drift; altitude-dependent density. New finding, untested: the
+    harmonic orbits used by the expander lie inside the Earth (semi-major axes
+    4328.5 / 3303.2 / 2349.8 km against R_EARTH 6371 km), so no published atmosphere
+    applies at the integration radii; the test used constant published 500 km values.
+    The "real air is ~1e-13 to 1e-12" line above is narrower than the published
+    spread at 500 km (2.5e-14 at 600 K to 5.2e-12 at 1600 K exospheric temperature,
+    same Jacchia table); kept as written, this note beside it.
+
+    note 2026-12-30 (Perplexity, DeepSeek V4.1 Flash 1214 self-report):
+    force conventions stated. SUN_DIR = [1,0,0] is the direction sunlight travels,
+    away from the Sun (+x anti-sun), so the SRP push is +x; a sign test covers it.
+    Drag uses the inertial velocity and leaves out the air turning with the Earth
+    (co-rotating wind omega_E x r, about 0.5 km/s at the equator, a few percent of
+    orbital speed). Numbers and code behavior are unchanged; no rerun.
+
+    note 2026-12-30 (Perplexity, DeepSeek V4.1 Flash 1214 self-report), label correction:
+    the 0.5 km/s in the note above is the air's speed at 500 km altitude over the
+    equator. At the three radii this script runs, omega_E x r is 0.17, 0.24 and
+    0.32 km/s. "A few percent" of orbital speed still holds.
+
+    note 2026-12-30 (Perplexity, DeepSeek V4.1 Flash 1214 self-report), inside-Earth scope:
+    the statement in the 2026-12-26 note that the expander's harmonic orbits lie
+    inside the Earth holds only for the legacy inside setting. Once PR #21 is in,
+    outside orbits are the default; inside orbits apply only when the layout is
+    named or PHYCOM_ORBIT_LAYOUT=inside.
+
+    correction 2026-12-26 (Perplexity, Claude Sonnet 5.6; error found by Claude):
+    the note above is wrong for every case with forces. make_forces() used |v| instead
+    of |v|^2, so drag was about 10,000x too weak. Rerun: 5.5 / 6.9 bits (default / 2 mm/s)
+    only when the decoder knows the forces exactly; 3.5 / 6.0 when it omits them,
+    3.8 / 5.9 at low-vs-mean density, 1.0 / 2.0 at high-vs-mean. Drag does not cancel:
+    a shared offset stays in nearest-waveform decoding.
+
 P6  WHAT IS ACTUALLY OBSERVED
     open:   the observable channel
     known:  phase rates assume RF links between satellites (CLAUDE.md known issue 3), while the
@@ -88,6 +131,11 @@ observations -> recovered seed ("reversible")        PARTLY            continuou
                                                      2026-12-16)       5% error at 64 patterns (Fixes.md 10)
 144 bits/day, 6,944x compression                     UNTESTED          no source for the baseline; packet with MAC is 296 bits
 physics (gravity, SRP, drag) as decompressor         PARTLY            gravity + J2 modeled; SRP unused; drag ~0 at orbit
+                                                     (noted             SRP + drag run as extra_acceleration in an
+                                                     2026-12-26)        experiments branch only: codebook bits unchanged
+                                                                        to 0.1 bit (P5 note); core/ untouched
+                                                     (correction        "unchanged" was a |v| for |v|^2 error; bits hold only if the
+                                                     2026-12-26)        decoder knows the forces; see the P5 correction
 min detectable dV 0.5 mm/s                           NOT REPRODUCED    code's own estimate: 1.18 mm/s for Pd > 0.9 at
                                                                        Pfa 1e-4 (core/detection.py quick test)
 matched filter SNR 4x vs threshold detection         UNTESTED          no comparison in the code
